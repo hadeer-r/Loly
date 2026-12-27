@@ -1,4 +1,71 @@
 {
+  "AdminOrders": {
+    "title": "إدارة الطلبات",
+    "description": "راجعوا طلبات العملاء وأديروها",
+    "loading": "جارٍ تحميل الطلبات…",
+    "loadError": "تعذر تحميل الطلبات.",
+    "tryAgain": "حاولوا مجددًا",
+    "noResults": "لم يتم العثور على طلبات مطابقة.",
+    "noOrders": "لا توجد طلبات بعد.",
+    "searchPlaceholder": "ابحثوا برقم الطلب أو الاسم أو الهاتف...",
+    "allStatuses": "كل الحالات",
+    "exportCsv": "تصدير CSV",
+    "exporting": "جارٍ التصدير…",
+    "exportError": "تعذر تصدير الطلبات",
+    "pendingPayment": "بانتظار الدفع",
+    "confirmed": "مؤكد",
+    "processing": "قيد التجهيز",
+    "shipped": "تم الشحن",
+    "delivered": "تم التسليم",
+    "allGovernorates": "كل المحافظات",
+    "columns": {
+      "orderNumber": "رقم الطلب",
+      "customer": "العميل",
+      "governorate": "المحافظة",
+      "itemsCount": "المنتجات",
+      "total": "الإجمالي",
+      "orderStatus": "حالة الطلب",
+      "paymentStatus": "حالة الدفع",
+      "paymentMethod": "طريقة الدفع",
+      "deliveryType": "نوع التوصيل",
+      "orderDate": "تاريخ الطلب",
+      "actions": "الإجراءات"
+    },
+    "details": {
+      "productsOrdered": "المنتجات المطلوبة",
+      "shippingAddress": "عنوان الشحن",
+      "contactWhatsApp": "التواصل عبر واتساب",
+      "updateStatus": "تحديث الحالة",
+      "updateStatusTo": "تحديث الحالة إلى {status}",
+      "updatingStatus": "جارٍ تحديث الحالة…",
+      "markAsPaid": "تحديد كمدفوع",
+      "updatingPayment": "جارٍ تحديث الدفع…",
+      "loading": "جارٍ تحميل تفاصيل الطلب…",
+      "loadError": "تعذر تحميل تفاصيل الطلب.",
+      "statusUpdateSuccess": "تم تحديث حالة الطلب",
+      "statusUpdateError": "تعذر تحديث حالة الطلب",
+      "paymentUpdateSuccess": "تم تحديث حالة الدفع",
+      "paymentUpdateError": "تعذر تحديث حالة الدفع"
+    },
+    "statuses": {
+      "unknown": "غير معروف",
+      "order": {
+        "pendingPayment": "بانتظار الدفع",
+        "confirmed": "مؤكد",
+        "processing": "قيد التجهيز",
+        "shipped": "تم الشحن",
+        "delivered": "تم التسليم"
+      },
+      "payment": {
+        "paid": "مدفوع",
+        "unpaid": "غير مدفوع",
+        "awaitingManualPayment": "بانتظار تأكيد الدفع اليدوي"
+      },
+      "delivery": {
+        "standard": "عادي"
+      }
+    }
+  },
   "Footer": {
     "shopping": "التسوق",
     "clothesCollection": "تشكيلة الملابس",
@@ -49,7 +116,8 @@
     "product": "منتج",
     "seller": "البائع",
     "games":"تشكيلة متنوعه من الالعاب",
-    "noProducts":"لا توجد منتجات متاحة حاليًا."
+    "noProducts":"لا توجد منتجات متاحة حاليًا.",
+    "productsLoadError":"تعذر تحميل المنتجات. حاول مرة أخرى."
   },
   "LolyLogo": {
     "lolyKidsLogo": "شعار لولي كيدز"
