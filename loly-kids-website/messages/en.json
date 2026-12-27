@@ -1,4 +1,71 @@
 {
+  "AdminOrders": {
+    "title": "Order Management",
+    "description": "Review and manage customer purchases",
+    "loading": "Loading orders…",
+    "loadError": "Orders could not be loaded.",
+    "tryAgain": "Try again",
+    "noResults": "No matching orders found.",
+    "noOrders": "No orders yet.",
+    "searchPlaceholder": "Search by Order #, Name, or Phone...",
+    "allStatuses": "All Statuses",
+    "exportCsv": "Export CSV",
+    "exporting": "Exporting…",
+    "exportError": "Unable to export orders",
+    "pendingPayment": "Pending Payment",
+    "confirmed": "Confirmed",
+    "processing": "Processing",
+    "shipped": "Shipped",
+    "delivered": "Delivered",
+    "allGovernorates": "All Governorates",
+    "columns": {
+      "orderNumber": "Order #",
+      "customer": "Customer",
+      "governorate": "Governorate",
+      "itemsCount": "Items",
+      "total": "Total",
+      "orderStatus": "Order Status",
+      "paymentStatus": "Payment Status",
+      "paymentMethod": "Payment Method",
+      "deliveryType": "Delivery Type",
+      "orderDate": "Order Date",
+      "actions": "Actions"
+    },
+    "details": {
+      "productsOrdered": "Products Ordered",
+      "shippingAddress": "Shipping Address",
+      "contactWhatsApp": "Contact WhatsApp",
+      "updateStatus": "Update Status",
+      "updateStatusTo": "Update status to {status}",
+      "updatingStatus": "Updating…",
+      "markAsPaid": "Mark as Paid",
+      "updatingPayment": "Updating payment…",
+      "loading": "Loading order details…",
+      "loadError": "Unable to load order details.",
+      "statusUpdateSuccess": "Order status updated",
+      "statusUpdateError": "Unable to update order status",
+      "paymentUpdateSuccess": "Payment status updated",
+      "paymentUpdateError": "Unable to update payment status"
+    },
+    "statuses": {
+      "unknown": "Unknown",
+      "order": {
+        "pendingPayment": "Pending Payment",
+        "confirmed": "Confirmed",
+        "processing": "Processing",
+        "shipped": "Shipped",
+        "delivered": "Delivered"
+      },
+      "payment": {
+        "paid": "Paid",
+        "unpaid": "Unpaid",
+        "awaitingManualPayment": "Awaiting Manual Payment"
+      },
+      "delivery": {
+        "standard": "Standard"
+      }
+    }
+  },
   "Footer": {
     "shopping": "Shopping",
     "clothesCollection": "Clothes Collection",
@@ -49,7 +116,8 @@
     "product": "product",
     "seller": "seller",
     "games":"New Games Collection",
-    "noProducts":"No products are available right now."
+    "noProducts":"No products are available right now.",
+    "productsLoadError":"Products could not be loaded. Please try again."
   },
   "LolyLogo": {
     "lolyKidsLogo": "Loly Kids Logo"
