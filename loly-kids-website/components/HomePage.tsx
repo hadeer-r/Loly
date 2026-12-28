@@ -1,143 +1,271 @@
-"use client"
+'use client';
 
+import { useState } from 'react';
 import { useTranslations } from 'next-intl';
 import Image from 'next/image';
-import { Link } from '../i18n/navigation';
-
-import { useState } from "react";
+import {
+  FaArrowRight,
+  FaMinus,
+  FaPlus,
+  FaQuoteLeft,
+  FaStar,
+} from 'react-icons/fa';
 import type { ProductsResponse } from '../features/products/products.types';
 import { GamesSection, NewArrivalsSection } from './home/HomeProductSections';
+import { Badge } from './ui/Badge';
+import { ButtonLink } from './ui/Button';
+import { Card } from './ui/Card';
 
-import { FaStar, FaArrowRight, FaPlus, FaMinus, FaQuoteLeft,FaShoppingCart } from 'react-icons/fa';
+export const HomePage = ({
+  arrivals,
+  arrivalsError,
+  games,
+  gamesError,
+}: {
+  arrivals: ProductsResponse | null;
+  arrivalsError: boolean;
+  games: ProductsResponse | null;
+  gamesError: boolean;
+}) => {
+  const t = useTranslations('HomePage');
+  const [openFaq, setOpenFaq] = useState<number | null>(null);
 
+  const testimonials = [
+    {
+      id: 1,
+      quote: t('testimonial1Quote'),
+      author: t('testimonial1Author'),
+    },
+    {
+      id: 2,
+      quote: t('testimonial2Quote'),
+      author: t('testimonial2Author'),
+    },
+    {
+      id: 3,
+      quote: t('testimonial3Quote'),
+      author: t('testimonial3Author'),
+    },
+  ];
 
-export const HomePage=({ arrivals, arrivalsError, games, gamesError }: { arrivals: ProductsResponse | null; arrivalsError: boolean; games: ProductsResponse | null; gamesError: boolean })=>{
-  const t = useTranslations("HomePage");
-      const [openFaq, setOpenFaq] = useState<number | null>(null);
+  const faqs = [
+    { q: t('trackOrderQuestion'), a: t('trackOrderAnswer') },
+    { q: t('returnPolicyQuestion'), a: t('returnPolicyAnswer') },
+    { q: t('deliveryQuestion'), a: t('deliveryAnswer') },
+  ];
 
-    return(
-        <div className="min-h-screen flex flex-col bg-white overflow-x-hidden">
+  return (
+    <div className="flex min-h-screen flex-col overflow-x-hidden bg-surface-card">
       <main className="flex-1">
         {/* 1. Hero Section */}
-        <section className="relative bg-loly-pink/10 py-12 md:py-24 px-4 md:px-6 overflow-hidden">
-          <div className="max-w-7xl mx-auto flex flex-col md:flex-row items-center gap-10">
-            <div className="flex-1 text-start animate-in fade-in slide-in-from-left-10 duration-1000 order-2 md:order-1">
-              <span className="bg-white px-3 py-1.5 rounded-full text-[10px] md:text-xs font-bold text-loly-rose shadow-sm mb-4 md:mb-6 inline-block">
-                {t("yourTrustedKidsFashionStore")}</span>
-              <h1 className="text-3xl md:text-6xl lg:text-7xl font-bold text-loly-sky font-serif mb-4 md:mb-6 leading-tight italic">
-                {t("theUltimate")}<span className="text-loly-rose">{t("kidsFashion")}</span> {t("destination")}</h1>
-                <div className="absolute top-5 end-5 md:top-10 md:end-0 bg-white p-2 md:p-4 rounded-xl md:rounded-2xl shadow-xl z-20 animate-bounce-slow">
-                  <p className="text-[8px] md:text-[10px] font-bold text-gray-400 flex items-center gap-1 md:gap-2 uppercase tracking-widest">
-                    <FaStar className="text-sky-300" /> {t("allKidsLove")}</p>
-               </div>
-              <p className="text-gray-600 text-sm md:text-lg mb-6 md:mb-8 max-w-lg font-serif  italic">
-                {t("heroDescription")}</p>
-              <div className="flex flex-col sm:flex-row gap-4 items-start sm:items-center">
-                <Link href="/products">
-                <button className="w-full sm:w-auto bg-loly-rose text-white px-8 py-3.5 rounded-full font-bold shadow-lg hover:bg-loly-pink transition-all flex items-center justify-center gap-2 group text-sm md:text-base">
-                  {t("shopNow")}<FaArrowRight size={14} className="group-hover:translate-x-1 transition-transform"/>
-                </button>
-                </Link>
-                {/* <button className="w-full sm:w-auto text-gray-600 font-bold hover:underline text-sm md:text-base">View All Products</button> */}
+        <section className="relative overflow-hidden border-b border-border-subtle bg-surface-page px-4 py-12 sm:px-6 md:py-20 lg:py-24">
+          {/* Subtle ambient accents */}
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute -top-24 start-0 h-72 w-72 rounded-full bg-brand-primary-soft/80 blur-3xl"
+          />
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute -bottom-24 end-0 h-72 w-72 rounded-full bg-brand-secondary-soft/80 blur-3xl"
+          />
+
+          <div className="relative mx-auto grid max-w-7xl grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-12">
+            {/* Hero Copy */}
+            <div className="order-2 text-start lg:order-1 lg:col-span-6">
+              <Badge
+                variant="primary"
+                size="md"
+                icon={<FaStar className="h-3 w-3" aria-hidden="true" />}
+                className="mb-5"
+              >
+                {t('yourTrustedKidsFashionStore')}
+              </Badge>
+
+              <h1 className="font-display text-3xl font-bold tracking-tight text-ink-primary sm:text-4xl lg:text-5xl xl:text-[3.25rem] leading-[1.2] rtl:leading-[1.35]">
+                {t('theUltimate')}{' '}
+                <span className="text-brand-primary">{t('kidsFashion')}</span>{' '}
+                {t('destination')}
+              </h1>
+
+              <p className="mt-4 mb-8 max-w-xl text-base leading-relaxed text-ink-secondary sm:text-lg">
+                {t('heroDescription')}
+              </p>
+
+              <div className="flex flex-col items-stretch gap-3 sm:flex-row sm:items-center">
+                <ButtonLink
+                  href="/products"
+                  variant="primary"
+                  size="lg"
+                  className="group w-full sm:w-auto"
+                  endIcon={
+                    <FaArrowRight
+                      size={13}
+                      aria-hidden="true"
+                      className="transition-transform group-hover:translate-x-0.5 rtl:rotate-180 rtl:group-hover:-translate-x-0.5"
+                    />
+                  }
+                >
+                  {t('shopNow')}
+                </ButtonLink>
               </div>
             </div>
 
-            <div className="flex-1 relative animate-in fade-in zoom-in duration-1000 order-1 md:order-2">
+            {/* Hero Visual */}
+            <div className="order-1 lg:order-2 lg:col-span-6">
+              <div className="relative mx-auto w-full max-w-md lg:max-w-lg">
+                <div className="relative aspect-[4/3] sm:aspect-[5/4] overflow-hidden rounded-3xl border-4 border-surface-card bg-surface-muted shadow-card-hover ring-1 ring-border-subtle">
+                  <Image
+                    src="/kids-holding-donation-box.jpg"
+                    alt={t('hero')}
+                    priority
+                    width={640}
+                    height={520}
+                    className="h-full w-full object-cover"
+                  />
+                </div>
 
-<Image
-  src="/kids-holding-donation-box.jpg"
-  alt={t("hero")}
-  priority
-  className="w-4/5 md:w-full h-auto max-w-md md:max-w-xl mx-auto relative z-10 drop-shadow-2xl rounded-full border-4 border-[#87CEEB] object-cover aspect-square "
-  width={400}
-                        height={500}
-/>
+                {/* Anchored Floating Trust Badge */}
+                <div className="absolute -bottom-3 start-4 z-10 inline-flex items-center gap-2 rounded-2xl border border-border-subtle bg-surface-card/95 px-4 py-2.5 shadow-card backdrop-blur-xs sm:bottom-4 sm:start-4">
+                  <span className="flex h-6 w-6 items-center justify-center rounded-full bg-brand-secondary-soft text-brand-secondary">
+                    <FaStar size={11} aria-hidden="true" />
+                  </span>
+                  <span className="text-xs font-semibold text-ink-primary">
+                    {t('allKidsLove')}
+                  </span>
+                </div>
+              </div>
             </div>
           </div>
         </section>
 
+        {/* 2. API-Driven Product Sections */}
         <NewArrivalsSection products={arrivals} error={arrivalsError} />
         <GamesSection products={games} error={gamesError} />
-        {/* 3. Top Seller Products */}
-        {/* <section className="py-16 md:py-20 bg-white px-4 md:px-6">
-          <div className="max-w-7xl mx-auto">
-             <h2 className="text-2xl md:text-4xl font-bold text-loly-sky font-serif mb-8 md:mb-12 italic text-start">{t("topSellerProducts")}</h2>
-             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8 text-start">
-                {[1, 2, 3].map((i) => (
-                  <div key={i} className="bg-white p-4 md:p-6 rounded-3xl md:rounded-[3rem] shadow-sm hover:shadow-xl transition-all flex items-center gap-4 md:gap-6 group border border-gray-50">
-                     <div className="w-16 h-16 md:w-24 md:h-24 bg-loly-pink/10 rounded-2xl md:rounded-3xl shrink-0 overflow-hidden">
-                        <Image src="/up.jpg" alt={t("seller")} className="w-full h-full object-cover" width={100} height={100} />
-                     </div>
-                     <div className="flex-1">
-                        <div className="flex text-yellow-400 gap-0.5 mb-1 text-[8px] md:text-[10px]"><FaStar/><FaStar/><FaStar/><FaStar/></div>
-                        <h4 className="font-bold text-gray-800 text-xs md:text-sm line-clamp-1 font-serif">Elegant Party Dress</h4>
-                        <p className="text-loly-sky font-bold text-sm font-serif">890 EGP</p>
-                     </div>
-                      <button className="bg-gray-900 text-white p-4 rounded-2xl hover:bg-loly-rose transition-all shadow-lg shadow-gray-200 active:scale-90">
-                                            <FaShoppingCart />
-                                          </button>
-                  </div>
-                ))}
-             </div>
-          </div>
-        </section> */}
 
-        {/* 4. Customer Feedbacks */}
-        <section className="py-16 md:py-24 px-4 md:px-6 max-w-7xl mx-auto text-start">
-          <h2 className="text-2xl md:text-3xl font-bold text-loly-rose font-serif mb-8 md:mb-12 italic">{t("momsLoveUs")}</h2>
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8">
-             {[1, 2, 3].map((i) => (
-               <div key={i} className="bg-white border border-gray-100 p-6 md:p-8 rounded-2xl md:rounded-[2.5rem] relative hover:border-loly-pink/30 transition-colors shadow-sm">
-                  <FaQuoteLeft className="text-loly-pink/20 absolute top-4 end-6 md:top-6 md:end-8 text-2xl md:text-4xl" />
-                  <div className="flex text-yellow-400 gap-1 mb-3 md:mb-4 text-[10px] md:text-xs"><FaStar/><FaStar/><FaStar/><FaStar/><FaStar/></div>
-                  <p className="text-gray-600 italic mb-4 md:mb-6 text-xs md:text-sm leading-relaxed">
-                    &quot;The quality is perfect. Soft and comfy for my baby. Highly recommend Loly Kids!&quot;
-                  </p>
-                  <div className="flex items-center gap-3">
-                     <div className="w-8 h-8 md:w-10 md:h-10 rounded-full bg-loly-pink/20 border border-white shadow-sm"></div>
-                     <div>
-                        <p className="font-bold text-[10px] md:text-sm text-gray-800 uppercase font-serif">Sarah Ahmed</p>
-                        <p className="text-gray-400 text-[8px] md:text-[10px]">{t("happyMother")}</p>
-                     </div>
+        {/* 3. Customer Feedbacks */}
+        <section className="border-t border-border-subtle/70 bg-surface-card px-4 py-14 sm:px-6 md:py-20">
+          <div className="mx-auto max-w-7xl text-start">
+            <div className="mb-8 space-y-2 md:mb-12">
+              <Badge variant="sage" size="sm">
+                {t('trustedByFamilies')}
+              </Badge>
+              <h2 className="font-display text-2xl font-bold tracking-tight text-ink-primary sm:text-3xl md:text-4xl">
+                {t('momsLoveUs')}
+              </h2>
+            </div>
+
+            <div className="grid grid-cols-1 gap-6 md:grid-cols-3">
+              {testimonials.map((item) => (
+                <Card
+                  key={item.id}
+                  variant="warm"
+                  padding="lg"
+                  className="relative flex flex-col justify-between"
+                >
+                  <div>
+                    <div className="mb-4 flex items-center justify-between">
+                      <div
+                        aria-hidden="true"
+                        className="flex items-center gap-1 text-amber-400 text-xs"
+                      >
+                        <FaStar />
+                        <FaStar />
+                        <FaStar />
+                        <FaStar />
+                        <FaStar />
+                      </div>
+                      <FaQuoteLeft
+                        aria-hidden="true"
+                        className="text-xl text-loly-pink/40 rtl:-scale-x-100"
+                      />
+                    </div>
+
+                    <p className="mb-6 text-sm leading-relaxed text-ink-secondary">
+                      &ldquo;{item.quote}&rdquo;
+                    </p>
                   </div>
-               </div>
-             ))}
+
+                  <div className="flex items-center gap-3 border-t border-border-subtle/70 pt-4">
+                    <div
+                      aria-hidden="true"
+                      className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-brand-primary-soft text-sm font-bold text-brand-primary"
+                    >
+                      {item.author.trim().charAt(0)}
+                    </div>
+                    <div>
+                      <p className="text-sm font-semibold text-ink-primary">
+                        {item.author}
+                      </p>
+                      <p className="text-xs text-ink-muted">
+                        {t('happyMother')}
+                      </p>
+                    </div>
+                  </div>
+                </Card>
+              ))}
+            </div>
           </div>
         </section>
 
-        {/* 5. Q&A Section */}
-        <section className="py-16 md:py-24  px-4 md:px-6">
-          <div className="max-w-3xl mx-auto text-start">
-             <h2 className="text-2xl md:text-3xl font-bold text-gray-800 font-serif mb-8 md:mb-10 italic text-center ">{t("frequentlyAskedQuestions")}</h2>
-             <div className="space-y-3 md:space-y-4">
-                {[
-                  {q: t("trackOrderQuestion"), a: t("trackOrderAnswer")},
-                  {q: t("returnPolicyQuestion"), a: t("returnPolicyAnswer")},
-                  {q: t("deliveryQuestion"), a: t("deliveryAnswer")},
-                                    {q: t("deliveryQuestion"), a: t("deliveryAnswer")}
-                ].map((faq, idx) => (
-                  <div key={idx} className="bg-white rounded-xl md:rounded-2xl overflow-hidden border border-gray-100 shadow-sm">
+        {/* 4. Q&A Section */}
+        <section className="border-t border-border-subtle/70 bg-surface-page/60 px-4 py-14 sm:px-6 md:py-20">
+          <div className="mx-auto max-w-3xl">
+            <h2 className="mb-8 text-center font-display text-2xl font-bold tracking-tight text-ink-primary sm:text-3xl md:mb-10">
+              {t('frequentlyAskedQuestions')}
+            </h2>
+
+            <div className="space-y-3 text-start">
+              {faqs.map((faq, idx) => {
+                const isOpen = openFaq === idx;
+                const triggerId = `home-faq-trigger-${idx}`;
+                const panelId = `home-faq-panel-${idx}`;
+
+                return (
+                  <div
+                    key={idx}
+                    className="overflow-hidden rounded-2xl border border-border-subtle bg-surface-card shadow-2xs transition-colors"
+                  >
                     <button
-                      onClick={() => setOpenFaq(openFaq === idx ? null : idx)}
-                      className="w-full p-4 md:p-6 flex justify-between items-center hover:bg-gray-50 transition-colors text-start"
+                      id={triggerId}
+                      type="button"
+                      aria-expanded={isOpen}
+                      aria-controls={panelId}
+                      onClick={() => setOpenFaq(isOpen ? null : idx)}
+                      className="flex min-h-14 w-full items-center justify-between gap-4 px-5 py-4 text-start transition-colors hover:bg-surface-muted/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-brand-primary sm:px-6"
                     >
-                      <span className="font-bold text-gray-700 text-xs md:text-sm font-serif">{faq.q}</span>
-                      {openFaq === idx ? <FaMinus className="text-loly-rose" size={12} /> : <FaPlus className="text-gray-400" size={12} />}
+                      <span className="text-sm font-semibold text-ink-primary sm:text-base">
+                        {faq.q}
+                      </span>
+                      <span
+                        aria-hidden="true"
+                        className={`inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg transition-colors ${
+                          isOpen
+                            ? 'bg-brand-primary-soft text-brand-primary'
+                            : 'bg-surface-muted text-ink-muted'
+                        }`}
+                      >
+                        {isOpen ? <FaMinus size={11} /> : <FaPlus size={11} />}
+                      </span>
                     </button>
-                    {openFaq === idx && (
-                      <div className="px-4 pb-4 md:px-6 md:pb-6 text-gray-500 text-[10px] md:text-sm animate-in slide-in-from-top-2">
+
+                    {isOpen && (
+                      <div
+                        id={panelId}
+                        role="region"
+                        aria-labelledby={triggerId}
+                        className="border-t border-border-subtle/60 px-5 py-4 text-sm leading-relaxed text-ink-secondary sm:px-6"
+                      >
                         {faq.a}
                       </div>
                     )}
                   </div>
-                ))}
-             </div>
+                );
+              })}
+            </div>
           </div>
         </section>
-
       </main>
-
-
     </div>
-    )
-}
+  );
+};
+
