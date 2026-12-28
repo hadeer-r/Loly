@@ -43,6 +43,18 @@ const adminLinks = [
     roles: ["Admin"],
   },
   {
+    name: "Remote Zones",
+    href: "/admin/remote-zones",
+    mobileName: "Remote Zones Management",
+    roles: ["Admin"],
+  },
+  {
+    name: "Support Accounts",
+    href: "/admin/support",
+    mobileName: "Support Management",
+    roles: ["Admin"],
+  },
+  {
     name: "Offers",
     href: "/admin/offers",
     mobileName: "Offers",

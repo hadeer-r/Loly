@@ -2,7 +2,7 @@
 // components/AddressForm.tsx
 'use client';
 import { useTranslations } from 'next-intl';
-import { useForm } from 'react-hook-form';
+import { useForm, useWatch } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { useCreateAddress } from '../hooks/useCreateAddress';
 import { useUpdateAddress } from '../hooks/useUpdateAddress';
@@ -10,6 +10,7 @@ import type { Address } from '../profile.types';
 import TextField from './TextField';
 import { addressSchema, AddressValues } from '../schemas/addressSchema';
 import { translateMessage } from "../../../i18n/translate-message";
+import EgyptLocationFields from './EgyptLocationFields';
 
 
 export default function AddressForm({ userId, address, onDone }: {
@@ -18,12 +19,14 @@ export default function AddressForm({ userId, address, onDone }: {
   onDone: (createdAddress?: Address) => void;
 }) {
   const t = useTranslations("Profile");
-  const { register, handleSubmit, setError, formState: { errors } } = useForm<AddressValues>({
+  const { register, control, handleSubmit, setError, setValue, formState: { errors } } = useForm<AddressValues>({
     resolver: zodResolver(addressSchema),
     defaultValues: address ?? { governorate: '', district: '', street: '', whatsAppPhone: '', isDefault: false },
   });
   const create = useCreateAddress(setError);
   const update = useUpdateAddress(setError);
+  const governorate = useWatch({ control, name: 'governorate' }) ?? '';
+  const district = useWatch({ control, name: 'district' }) ?? '';
 
   const onSubmit = handleSubmit((values) => {
     if (create.isPending || update.isPending) return;
@@ -34,8 +37,11 @@ export default function AddressForm({ userId, address, onDone }: {
 
   return (
     <form onSubmit={onSubmit} noValidate className="space-y-3 border rounded-2xl p-4">
-      <TextField label={t("governorate")} error={errors.governorate?.message && (translateMessage(errors.governorate.message ?? '', "Profile", t))} {...register('governorate')} />
-      <TextField label={t("district")} error={errors.district?.message && (translateMessage(errors.district.message ?? '', "Profile", t))} {...register('district')} />
+      <EgyptLocationFields idPrefix="profile-address" governorate={governorate} area={district}
+        onGovernorateChange={(value) => { setValue('governorate', value, { shouldDirty: true, shouldValidate: true }); setValue('district', '', { shouldDirty: true, shouldValidate: true }); }}
+        onAreaChange={(value) => setValue('district', value, { shouldDirty: true, shouldValidate: true })}
+        governorateError={errors.governorate?.message && translateMessage(errors.governorate.message, 'Profile', t)}
+        areaError={errors.district?.message && translateMessage(errors.district.message, 'Profile', t)} />
       <TextField label={t("street")} error={errors.street?.message && (translateMessage(errors.street.message ?? '', "Profile", t))} {...register('street')} />
       <TextField label={t("whatsappPhone")} type="tel" error={errors.whatsAppPhone?.message && (translateMessage(errors.whatsAppPhone.message ?? '', "Profile", t))} {...register('whatsAppPhone')} />
       <label className="flex gap-2 text-sm"><input type="checkbox" {...register('isDefault')} /> {t("defaultAddress")}</label>

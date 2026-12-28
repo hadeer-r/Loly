@@ -105,7 +105,9 @@ export default function CheckoutView() {
       <h2 className="text-2xl font-bold text-gray-800 font-serif italic flex items-center gap-3">
         <FaTruck className="text-loly-sky" /> {t("shippingInformation")}
       </h2>
-      <GuestFields register={register} errors={errors} />
+      <GuestFields register={register} errors={errors} governorate={values.guest.governorate} district={values.guest.district}
+        onGovernorateChange={(value) => { setValue('guest.governorate', value, { shouldDirty: true, shouldValidate: true }); setValue('guest.district', '', { shouldDirty: true, shouldValidate: true }); }}
+        onDistrictChange={(value) => setValue('guest.district', value, { shouldDirty: true, shouldValidate: true })} />
     </section>
   );
 

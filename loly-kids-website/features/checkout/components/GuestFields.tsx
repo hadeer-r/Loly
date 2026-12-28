@@ -3,6 +3,7 @@ import type { FieldErrors, UseFormRegister } from 'react-hook-form';
 import { useTranslations } from 'next-intl';
 import type { CheckoutValues } from '../schemas/schema';
 import { translateMessage } from "../../../i18n/translate-message";
+import EgyptLocationFields from '../../profile/components/EgyptLocationFields';
 
 
 const fields = [
@@ -10,14 +11,16 @@ const fields = [
   ['phone', 'Phone', 'tel'],
   ['email', 'Email (optional)', 'email'],
   ['whatsAppPhone', 'WhatsApp (optional)', 'tel'],
-  ['governorate', 'Governorate', 'text'],
-  ['district', 'District', 'text'],
   ['street', 'Street, Building, Apartment', 'text'],
 ] as const;
 
-export default function GuestFields({ register, errors }: {
+export default function GuestFields({ register, errors, governorate, district, onGovernorateChange, onDistrictChange }: {
   register: UseFormRegister<CheckoutValues>;
   errors: FieldErrors<CheckoutValues>;
+  governorate: string;
+  district: string;
+  onGovernorateChange: (value: string) => void;
+  onDistrictChange: (value: string) => void;
 }) {
   const t = useTranslations('Checkout');
   return (
@@ -48,6 +51,11 @@ export default function GuestFields({ register, errors }: {
           </label>
         );
       })}
+      <div className="contents">
+        <EgyptLocationFields idPrefix="checkout-guest" governorate={governorate} area={district} onGovernorateChange={onGovernorateChange} onAreaChange={onDistrictChange}
+          governorateError={errors.guest?.governorate?.message && translateMessage(errors.guest.governorate.message, 'Checkout', t)}
+          areaError={errors.guest?.district?.message && translateMessage(errors.guest.district.message, 'Checkout', t)} />
+      </div>
     </div>
   );
 }
