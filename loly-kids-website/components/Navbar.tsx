@@ -30,7 +30,7 @@ export default function Navbar({
 }: NavbarProps) {
   const t = useTranslations("Navbar");
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
-  const { data: cart, error } = useCart();
+  const { data: cart } = useCart({ skipAuthRefresh: !isAuthenticated });
 
   const closeMobileMenu = () => setIsMobileMenuOpen(false);
 

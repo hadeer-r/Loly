@@ -4,14 +4,12 @@ import { useTranslations } from 'next-intl';
 import Image from 'next/image';
 import { Link } from '../i18n/navigation';
 
-import { useState } from "react";
-import type { ProductsResponse } from '../features/products/products.types';
-import { GamesSection, NewArrivalsSection } from './home/HomeProductSections';
+import { useState, type ReactNode } from "react";
 
-import { FaStar, FaArrowRight, FaPlus, FaMinus, FaQuoteLeft,FaShoppingCart } from 'react-icons/fa';
+import { FaStar, FaArrowRight, FaPlus, FaMinus, FaQuoteLeft } from 'react-icons/fa';
 
 
-export const HomePage=({ arrivals, arrivalsError, games, gamesError }: { arrivals: ProductsResponse | null; arrivalsError: boolean; games: ProductsResponse | null; gamesError: boolean })=>{
+export const HomePage=({ newArrivalsSection, gamesSection }: { newArrivalsSection: ReactNode; gamesSection: ReactNode })=>{
   const t = useTranslations("HomePage");
       const [openFaq, setOpenFaq] = useState<number | null>(null);
 
@@ -56,8 +54,8 @@ export const HomePage=({ arrivals, arrivalsError, games, gamesError }: { arrival
           </div>
         </section>
 
-        <NewArrivalsSection products={arrivals} error={arrivalsError} />
-        <GamesSection products={games} error={gamesError} />
+        {newArrivalsSection}
+        {gamesSection}
         {/* 3. Top Seller Products */}
         {/* <section className="py-16 md:py-20 bg-white px-4 md:px-6">
           <div className="max-w-7xl mx-auto">
