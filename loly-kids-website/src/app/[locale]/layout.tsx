@@ -28,7 +28,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
 
 const readex = Readex_Pro({
   subsets: ["arabic", "latin"],
-  weight: ["300", "400", "500", "600", "700"],
+  weight: ["300", "400", "500", "700"],
   variable: "--font-readex",
 });
 
@@ -50,8 +50,8 @@ export default async function RootLayout({
   const messages = await getMessages();
 
   return (
-    <html lang={locale} dir={locale === "ar" ? "rtl" : "ltr"} className={readex.variable}>
-      <body className={`${readex.variable} font-sans antialiased bg-white text-ink-primary selection:bg-brand-primary-soft selection:text-brand-primary`}>
+    <html lang={locale} dir={locale === "ar" ? "rtl" : "ltr"}>
+      <body className={`${readex.variable} font-sans`}>
         <NextIntlClientProvider
           locale={locale}
           messages={messages}
