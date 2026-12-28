@@ -47,8 +47,7 @@ export async function createAdminOfferApi({
   body: CreateAdminOfferRequest;
   client?: AxiosInstance;
 }) {
-  const response = await client.post('admin/offers', body);
-  return response.data;
+  await client.post<void>('admin/offers', body);
 }
 
 export async function updateAdminOfferApi({
@@ -60,8 +59,7 @@ export async function updateAdminOfferApi({
   body: UpdateAdminOfferRequest;
   client?: AxiosInstance;
 }) {
-  const response = await client.put(`admin/offers/${encodeURIComponent(id)}`, body);
-  return response.data;
+  await client.put<void>(`admin/offers/${encodeURIComponent(id)}`, body);
 }
 
 export async function deleteAdminOfferApi({
@@ -71,6 +69,5 @@ export async function deleteAdminOfferApi({
   id: string;
   client?: AxiosInstance;
 }) {
-  const response = await client.delete(`admin/offers/${encodeURIComponent(id)}`);
-  return response.data;
+  await client.delete<void>(`admin/offers/${encodeURIComponent(id)}`);
 }

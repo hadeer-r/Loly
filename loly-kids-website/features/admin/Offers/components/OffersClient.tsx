@@ -26,7 +26,7 @@ export default function OffersClient() {
   const offers = useMemo(() => {
     const searchValue = search.trim().toLowerCase();
     return (query.data?.items ?? []).filter((offer) =>
-      offer.title.toLowerCase().includes(searchValue),
+      offer.name.toLowerCase().includes(searchValue),
     );
   }, [query.data?.items, search]);
 

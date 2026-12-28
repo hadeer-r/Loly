@@ -3,6 +3,8 @@
 import { useLocale, useTranslations } from 'next-intl';
 import { FaChevronDown, FaChevronUp, FaEdit, FaTrash } from 'react-icons/fa';
 import type { AdminOffer } from '../offers.types';
+import { DiscountType, OfferType } from '../offers.types';
+import { isEffectivelyActive } from '../utils/is-effectively-active';
 import { OfferDetailsRow } from './OfferDetailsRow';
 
 interface OffersTableProps {
@@ -28,9 +30,10 @@ export function OffersTable({
       <table className="w-full min-w-[850px] border-collapse text-start">
         <thead className="bg-gray-900 text-xs uppercase tracking-widest text-white">
           <tr>
-            <th className="px-5 py-5 font-serif font-bold">{t('offerTitle')}</th>
-            <th className="px-5 py-5 font-serif font-bold">{t('discountPercent')}</th>
-            <th className="px-5 py-5 font-serif font-bold">{t('endDate')}</th>
+            <th className="px-5 py-5 font-serif font-bold">{t('name')}</th>
+            <th className="px-5 py-5 font-serif font-bold">{t('offerType')}</th>
+            <th className="px-5 py-5 font-serif font-bold">{t('offerValue')}</th>
+            <th className="px-5 py-5 font-serif font-bold">{t('endAt')}</th>
             <th className="px-5 py-5 font-serif font-bold">{t('products')}</th>
             <th className="px-5 py-5 font-serif font-bold">{t('status')}</th>
             <th className="px-5 py-5 text-center font-serif font-bold">{t('actions')}</th>
@@ -39,7 +42,8 @@ export function OffersTable({
         <tbody className="divide-y divide-gray-100">
           {offers.map((offer) => {
             const isExpanded = expandedOfferId === offer.id;
-            const statusLabel = offer.isActive ? t('active') : t('inactive');
+            const effectivelyActive = isEffectivelyActive(offer);
+            const statusLabel = effectivelyActive ? t('active') : t('inactive');
 
             return (
               <OfferTableRows
@@ -47,6 +51,7 @@ export function OffersTable({
                 offer={offer}
                 isExpanded={isExpanded}
                 statusLabel={statusLabel}
+                effectivelyActive={effectivelyActive}
                 locale={locale}
                 onToggleDetails={onToggleDetails}
                 onEdit={onEdit}
@@ -64,6 +69,7 @@ function OfferTableRows({
   offer,
   isExpanded,
   statusLabel,
+  effectivelyActive,
   locale,
   onToggleDetails,
   onEdit,
@@ -72,6 +78,7 @@ function OfferTableRows({
   offer: AdminOffer;
   isExpanded: boolean;
   statusLabel: string;
+  effectivelyActive: boolean;
   locale: string;
   onToggleDetails: (id: string) => void;
   onEdit: (offer: AdminOffer) => void;
@@ -82,19 +89,24 @@ function OfferTableRows({
   return (
     <>
       <tr className="transition-colors hover:bg-loly-pink/5">
-        <td className="px-5 py-5 font-bold text-gray-800">{offer.title}</td>
+        <td className="px-5 py-5 font-bold text-gray-800">{offer.name}</td>
+        <td className="px-5 py-5">{t(`types.${typeKey(offer.type)}`)}</td>
         <td className="px-5 py-5 font-bold text-loly-sky" dir="ltr">
-          {offer.discountPercent}%
+          {offer.type === OfferType.ProductDiscount
+            ? offer.discountType === DiscountType.Percentage ? `${offer.discountValue ?? 0}%` : `${offer.discountValue ?? 0} ${t('currency')}`
+            : offer.type === OfferType.BuyGet ? `${offer.payQuantity} + ${offer.freeQuantity}` : `${offer.packagePrice ?? 0} ${t('currency')}`}
         </td>
         <td className="px-5 py-5 text-sm text-gray-500" dir="ltr">
-          {new Date(offer.endDate).toLocaleDateString(locale)}
+          {new Date(offer.endAt).toLocaleDateString(locale)}
         </td>
         <td className="px-5 py-5 text-sm text-gray-600">
-          {t('selectedProducts', { count: offer.productIds.length })}
+          {offer.type === OfferType.PackagePrice
+            ? t('selectedPackageItems', { count: offer.packageItems?.length ?? 0 })
+            : t('selectedProducts', { count: offer.productIds?.length ?? 0 })}
         </td>
         <td className="px-5 py-5">
           <span
-            className={`rounded-full px-3 py-1 text-[10px] font-bold ${offer.isActive ? 'bg-green-100 text-green-600' : 'bg-gray-100 text-gray-500'}`}
+            className={`rounded-full px-3 py-1 text-[10px] font-bold ${effectivelyActive ? 'bg-green-100 text-green-600' : 'bg-gray-100 text-gray-500'}`}
           >
             {statusLabel}
           </span>
@@ -130,11 +142,17 @@ function OfferTableRows({
       </tr>
       {isExpanded && (
         <tr className="bg-gray-50">
-          <td colSpan={6} className="px-8 py-6">
+          <td colSpan={7} className="px-8 py-6">
             <OfferDetailsRow offerId={offer.id} />
           </td>
         </tr>
       )}
     </>
   );
+}
+
+function typeKey(type: OfferType) {
+  if (type === OfferType.ProductDiscount) return 'productDiscount';
+  if (type === OfferType.BuyGet) return 'buyGet';
+  return 'packagePrice';
 }

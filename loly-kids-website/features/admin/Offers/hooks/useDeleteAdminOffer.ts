@@ -13,9 +13,9 @@ export const useDeleteAdminOffer = () => {
   return useMutation({
     mutationFn: (id: string) => deleteAdminOfferApi({ id }),
     onSuccess: async () => {
-      toast.success(t('deleteSuccess'));
+      toast.success(t('deactivateSuccess'));
       await queryClient.invalidateQueries({ queryKey: adminOfferKeys.all });
     },
-    onError: () => toast.error(t('deleteError')),
+    onError: () => toast.error(t('deactivateError')),
   });
 };

@@ -31,9 +31,9 @@ export function DeleteAdminOfferDialog({ offer, onClose }: DeleteAdminOfferDialo
         className="w-full max-w-md rounded-[2rem] bg-white p-7 shadow-2xl"
       >
         <h2 id="delete-offer-title" className="font-serif text-xl font-bold text-gray-800">
-          {t('deleteTitle')}
+          {t('deactivateTitle')}
         </h2>
-        <p className="mt-3 text-sm text-gray-500">{t('deleteConfirmation', { title: offer.title })}</p>
+        <p className="mt-3 text-sm text-gray-500">{t('deactivateConfirmation', { name: offer.name })}</p>
         <div className="mt-7 flex gap-3">
           <button
             type="button"
@@ -49,7 +49,7 @@ export function DeleteAdminOfferDialog({ offer, onClose }: DeleteAdminOfferDialo
             onClick={deleteOffer}
             className="flex-1 rounded-xl bg-red-500 py-3 font-bold text-white transition hover:bg-red-600 disabled:opacity-60"
           >
-            {mutation.isPending ? t('deleting') : t('deleteOffer')}
+            {mutation.isPending ? t('deactivating') : t('deactivateOffer')}
           </button>
         </div>
       </section>
