@@ -117,14 +117,7 @@
     "seller": "seller",
     "games":"New Games Collection",
     "noProducts":"No products are available right now.",
-    "productsLoadError": "Products could not be loaded. Please try again.",
-    "trustedByFamilies": "Loved by families across Egypt",
-    "testimonial1Quote": "The cotton quality is wonderful — super soft and comfortable for my baby all day. Highly recommend Loly Kids!",
-    "testimonial1Author": "Sarah Ahmed",
-    "testimonial2Quote": "Beautiful colors, accurate sizing, and fast delivery to our doorstep. It has become my go-to store for my kids.",
-    "testimonial2Author": "Nourhan Mahmoud",
-    "testimonial3Quote": "Thoughtful packaging and durable fabrics that stay soft even after many washes. Truly a brand parents can trust.",
-    "testimonial3Author": "Mariam Hassan"
+    "productsLoadError":"Products could not be loaded. Please try again."
   },
   "LolyLogo": {
     "lolyKidsLogo": "Loly Kids Logo"
@@ -164,11 +157,7 @@
     "switchLanguageToArabic": "Switch language to Arabic",
     "switchLanguageToEnglish": "Switch language to English",
     "loggingOut": "Logging out...",
-    "ageRangesAlias": "AgeRanges",
-    "storeName": "Loly Kids Store",
-    "products": "Products",
-    "mainNavigation": "Main navigation",
-    "categoriesNavigation": "Product categories"
+    "ageRangesAlias": "AgeRanges"
   },
   "Profile": {
     "profile": "Profile",

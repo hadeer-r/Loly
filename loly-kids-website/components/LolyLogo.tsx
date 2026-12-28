@@ -1,63 +1,40 @@
+
 import { useTranslations } from 'next-intl';
 import Image from 'next/image';
 
-export type LolyLogoSize = 'xs' | 'sm' | 'md' | 'lg';
-
-export interface LolyLogoProps {
-  size?: LolyLogoSize;
-  showWordmark?: boolean;
-  priority?: boolean;
-  className?: string;
-}
-
-const sizeClasses: Record<LolyLogoSize, string> = {
-  xs: 'w-9 h-9 border-2',
-  sm: 'w-11 h-11 border-2',
-  md: 'w-24 h-24 sm:w-28 sm:h-28 border-3',
-  lg: 'w-36 h-36 sm:w-40 sm:h-40 border-4',
-};
-
-const wordmarkClasses: Record<LolyLogoSize, string> = {
-  xs: 'text-base',
-  sm: 'text-lg',
-  md: 'text-xl',
-  lg: 'text-2xl',
-};
-
-export const LolyLogo = ({
-  size = 'md',
-  showWordmark = false,
-  priority = false,
-  className,
-}: LolyLogoProps = {}) => {
-  const t = useTranslations('LolyLogo');
-
-  const wrapperDefault = showWordmark
-    ? 'inline-flex items-center gap-2.5'
-    : 'relative flex justify-center items-center mb-5';
-
+const LolyLogo = () => {
+  const t = useTranslations("LolyLogo");
   return (
-    <div className={className ? `${wrapperDefault} ${className}` : wrapperDefault}>
-      <div
-        className={`${sizeClasses[size]} relative shrink-0 rounded-full overflow-hidden border-white ring-2 ring-brand-primary-soft shadow-card bg-white`}
+    /* الحاوية الخارجية: هي التي تقوم بعملية القص */
+    <div className="relative flex justify-center items-center mb-6">
+      <div 
+        className="
+          /* تحديد أبعاد القص: 200px مثلاً */
+          w-48 h-48 
+          /* جعل الحاوية دائرية تماماً */
+          rounded-full 
+          /* إخفاء أي جزء من الصورة يخرج عن حدود هذه الدائرة */
+          overflow-hidden 
+          /* إضافة تظليل بسيط لتمييز الشعار */
+          shadow-lg 
+          border-4 border-white
+        "
       >
-        <Image
-          src="/logo.jpg"
-          alt={t('lolyKidsLogo')}
-          width={400}
-          height={400}
-          priority={priority}
-          className="w-full h-full object-cover object-center scale-110"
+        {/* الصورة نفسها داخل الحاوية */}
+        <Image 
+          src="/logo.jpg" // المسار داخل مجلد public
+          alt={t("lolyKidsLogo")}
+          width={400} // عرض الصورة الأصلي تقريباً
+          height={400} // طول الصورة الأصلي
+          className="
+            /* جعل الصورة تملأ الحاوية وتقوم بتوسيط محتواها */
+            object-cover 
+            object-center 
+            /* تصغير حجم الصورة قليلاً داخل الإطار لتوسيط الدائرة */
+            scale-110 
+          "
         />
       </div>
-
-      {showWordmark && (
-        <span
-          className={`${wordmarkClasses[size]} font-display font-bold tracking-tight text-ink-primary whitespace-nowrap`}
-        >
-          Loly <span className="text-brand-primary">Kids</span>
-        </span>
-      )}
     </div>
   );
 };
