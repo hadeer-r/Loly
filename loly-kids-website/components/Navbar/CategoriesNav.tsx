@@ -26,7 +26,7 @@ export default function CategoriesNav({ categories }: CategoriesNavProps) {
           {categories.map((category) => (
             <li key={category.id}>
               <Link
-                href={`/clothes/?categoryId=${category.id}`}
+                href={`/products/?categoryId=${category.id}`}
                 className="inline-flex min-h-8 items-center rounded-full px-3.5 py-1 text-xs lg:text-[13px] font-medium capitalize text-ink-secondary transition-colors hover:bg-brand-primary-soft hover:text-brand-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-primary"
               >
                 {category.name}

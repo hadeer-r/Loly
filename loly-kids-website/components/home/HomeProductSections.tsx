@@ -160,7 +160,7 @@ export function GamesSection({
           </div>
 
           <ButtonLink
-            href="/clothes"
+            href="/products"
             variant="outline"
             size="md"
             className="group"

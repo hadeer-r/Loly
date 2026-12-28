@@ -93,7 +93,7 @@ export const HomePage = ({
 
               <div className="flex flex-col items-stretch gap-3 sm:flex-row sm:items-center">
                 <ButtonLink
-                  href="/clothes"
+                  href="/products"
                   variant="primary"
                   size="lg"
                   className="group w-full sm:w-auto"
