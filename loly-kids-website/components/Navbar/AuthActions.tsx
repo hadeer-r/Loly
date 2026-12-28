@@ -1,41 +1,39 @@
-
 import { useTranslations } from 'next-intl';
-import { Link } from '../../i18n/navigation';
 import { LogOut } from 'lucide-react';
 import { useLogout } from '../../features/Auth/hooks/useLogOut';
+import { Button, ButtonLink } from '../ui/Button';
 
 interface AuthActionsProps {
   isAuthenticated: boolean;
 }
 
-export default function AuthActions({
-  isAuthenticated,
-}: AuthActionsProps) {
-  const t = useTranslations("Navbar");
+export default function AuthActions({ isAuthenticated }: AuthActionsProps) {
+  const t = useTranslations('Navbar');
   const { mutate, isPending } = useLogout();
 
   return (
-    <div className="flex items-center gap-2 sm:gap-3 justify-end">
+    <div className="hidden md:flex items-center gap-2 justify-end">
       {isAuthenticated ? (
-        <button
+        <Button
+          type="button"
+          variant="outline"
+          size="sm"
           onClick={() => mutate()}
-          disabled={isPending}
-          className="hidden lg:flex items-center gap-2 bg-loly-pink text-white px-4 md:px-5 py-2 rounded-full text-xs font-bold shadow-sm hover:bg-loly-rose transition-all font-serif"
+          isLoading={isPending}
+          loadingText={t('loggingOut')}
+          startIcon={<LogOut className="h-3.5 w-3.5 rtl:rotate-180" aria-hidden="true" />}
         >
-          <LogOut size={15} />
-          {isPending ? t("loggingOut") : t("logout")}
-        </button>
+          {t('logout')}
+        </Button>
       ) : (
         <>
-          <Link href="/login" className="hidden lg:block">
-            <span className="bg-loly-pink text-white px-4 md:px-5 py-2 rounded-full text-xs font-bold shadow-sm hover:bg-loly-rose transition-all font-serif inline-block">
-              {t("signIn")}</span>
-          </Link>
+          <ButtonLink href="/login" variant="ghost" size="sm">
+            {t('signIn')}
+          </ButtonLink>
 
-          <Link href="/signup" className="hidden lg:block">
-            <span className="bg-white text-loly-blue border border-loly-blue px-4 md:px-5 py-2 rounded-full text-xs font-bold shadow-sm hover:bg-loly-blue hover:text-white transition-all font-serif inline-block">
-              {t("signUp")}</span>
-          </Link>
+          <ButtonLink href="/signup" variant="primary" size="sm">
+            {t('signUp')}
+          </ButtonLink>
         </>
       )}
     </div>

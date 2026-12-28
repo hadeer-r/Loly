@@ -3,12 +3,27 @@
 import { useCallback, useEffect, useState } from 'react';
 import { useLocale, useTranslations } from 'next-intl';
 import useEmblaCarousel from 'embla-carousel-react';
+import { PackageOpen } from 'lucide-react';
+import { FaArrowRight, FaChevronLeft, FaChevronRight } from 'react-icons/fa';
 import type { ProductsResponse } from '../../features/products/products.types';
 import ProductCard from '../../features/products/components/ProductCard';
-import { Link } from '../../i18n/navigation';
-import { FaArrowRight, FaChevronLeft, FaChevronRight } from 'react-icons/fa';
+import { Badge } from '../ui/Badge';
+import { ButtonLink } from '../ui/Button';
+import { EmptyState, ErrorState } from '../ui/FeedbackStates';
 
-export function NewArrivalsSection({ products, error }: { products: ProductsResponse | null; error: boolean }) {
+const carouselButtonClasses =
+  'inline-flex h-11 w-11 items-center justify-center rounded-xl border border-border-default bg-surface-card text-ink-primary ' +
+  'shadow-2xs transition-colors hover:border-brand-primary/40 hover:bg-brand-primary-soft hover:text-brand-primary ' +
+  'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-primary ' +
+  'disabled:pointer-events-none disabled:opacity-35';
+
+export function NewArrivalsSection({
+  products,
+  error,
+}: {
+  products: ProductsResponse | null;
+  error: boolean;
+}) {
   const t = useTranslations('HomePage');
   const paginationT = useTranslations('Products');
   const locale = useLocale();
@@ -50,47 +65,57 @@ export function NewArrivalsSection({ products, error }: { products: ProductsResp
   }, [emblaApi, updateNavigation]);
 
   return (
-    <section className="py-16 md:py-20 px-4 md:px-6 max-w-7xl mx-auto text-start">
-      <div className="mb-8 flex flex-row items-end justify-between gap-4 md:mb-12">
-        <div>
-          <p className="mb-1 text-[10px] font-bold uppercase tracking-widest text-loly-sky md:mb-2 md:text-xs">
+    <section className="mx-auto max-w-7xl px-4 py-14 sm:px-6 md:py-20 text-start">
+      <div className="mb-8 flex flex-row items-end justify-between gap-4 md:mb-10">
+        <div className="space-y-2">
+          <Badge variant="secondary" size="sm">
             {t('freshCollection')}
-          </p>
-          <h2 className="font-serif text-2xl italic text-loly-pink md:text-4xl">
+          </Badge>
+          <h2 className="font-display text-2xl font-bold tracking-tight text-ink-primary sm:text-3xl md:text-4xl">
             {t('newArrivals')}
           </h2>
         </div>
 
         {!error && products?.items.length ? (
-          <div className="flex shrink-0 gap-2">
+          <div className="flex shrink-0 items-center gap-2">
             <button
               type="button"
               aria-label={paginationT('previous')}
               onClick={() => emblaApi?.scrollPrev()}
               disabled={!canScrollPrevious}
-              className="rounded-full border p-2.5 transition-all hover:bg-loly-pink hover:text-white disabled:cursor-not-allowed disabled:opacity-40 md:p-3"
+              className={carouselButtonClasses}
             >
-              <FaChevronLeft className={isRtl ? 'rotate-180' : ''} size={14} />
+              <FaChevronLeft
+                aria-hidden="true"
+                className={isRtl ? 'rotate-180' : ''}
+                size={14}
+              />
             </button>
             <button
               type="button"
               aria-label={paginationT('next')}
               onClick={() => emblaApi?.scrollNext()}
               disabled={!canScrollNext}
-              className="rounded-full border p-2.5 transition-all hover:bg-loly-pink hover:text-white disabled:cursor-not-allowed disabled:opacity-40 md:p-3"
+              className={carouselButtonClasses}
             >
-              <FaChevronRight className={isRtl ? 'rotate-180' : ''} size={14} />
+              <FaChevronRight
+                aria-hidden="true"
+                className={isRtl ? 'rotate-180' : ''}
+                size={14}
+              />
             </button>
           </div>
         ) : null}
       </div>
 
       {error ? (
-        <p role="alert" className="py-10 text-center text-gray-500">
-          {t('productsLoadError')}
-        </p>
+        <ErrorState message={t('productsLoadError')} />
       ) : products?.items.length ? (
-        <div ref={emblaRef} dir={isRtl ? 'rtl' : 'ltr'} className="overflow-hidden">
+        <div
+          ref={emblaRef}
+          dir={isRtl ? 'rtl' : 'ltr'}
+          className="overflow-hidden py-1"
+        >
           <div className="-ms-4 flex touch-pan-y md:-ms-6">
             {products.items.map((product) => (
               <div
@@ -103,23 +128,70 @@ export function NewArrivalsSection({ products, error }: { products: ProductsResp
           </div>
         </div>
       ) : (
-        <p className="py-10 text-center text-gray-500">
-          {t('noProducts')}
-        </p>
+        <EmptyState
+          icon={<PackageOpen className="h-6 w-6" aria-hidden="true" />}
+          title={t('noProducts')}
+        />
       )}
     </section>
   );
 }
 
-export function GamesSection({ products, error }: { products: ProductsResponse | null; error: boolean }) {
+export function GamesSection({
+  products,
+  error,
+}: {
+  products: ProductsResponse | null;
+  error: boolean;
+}) {
   const t = useTranslations('HomePage');
+
   return (
-    <section className="py-16 md:py-20 px-4 md:px-6 max-w-7xl mx-auto text-start">
-      <div className="flex flex-col sm:flex-row justify-between items-start sm:items-end mb-8 md:mb-12 gap-4">
-        <div><p className="text-loly-sky font-bold uppercase tracking-widest text-[10px] md:text-xs mb-1 md:mb-2">{t('toysCollection')}</p><h2 className="text-2xl md:text-4xl font-bold text-loly-pink font-serif">{t('games')}</h2></div>
-        <Link href="/clothes" className="flex items-center gap-2 px-5 py-2.5 border-2 border-loly-sky text-loly-rose rounded-full text-xs md:text-sm font-bold hover:bg-loly-pink hover:text-white transition-all duration-300 shadow-sm active:scale-95 group">{t('discoverAll')}<FaArrowRight size={12} className="group-hover:translate-x-1 transition-transform" /></Link>
+    <section className="border-t border-border-subtle/70 bg-surface-page/50 py-14 md:py-20 text-start">
+      <div className="mx-auto max-w-7xl px-4 sm:px-6">
+        <div className="mb-8 flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-end md:mb-10">
+          <div className="space-y-2">
+            <Badge variant="primary" size="sm">
+              {t('toysCollection')}
+            </Badge>
+            <h2 className="font-display text-2xl font-bold tracking-tight text-ink-primary sm:text-3xl md:text-4xl">
+              {t('games')}
+            </h2>
+          </div>
+
+          <ButtonLink
+            href="/clothes"
+            variant="outline"
+            size="md"
+            className="group"
+            endIcon={
+              <FaArrowRight
+                size={12}
+                aria-hidden="true"
+                className="transition-transform group-hover:translate-x-0.5 rtl:rotate-180 rtl:group-hover:-translate-x-0.5"
+              />
+            }
+          >
+            {t('discoverAll')}
+          </ButtonLink>
+        </div>
+
+        {error ? (
+          <ErrorState message={t('productsLoadError')} />
+        ) : products?.items.length ? (
+          <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+            {products.items.map((product) => (
+              <ProductCard key={product.id} product={product} />
+            ))}
+          </div>
+        ) : (
+          <EmptyState
+            icon={<PackageOpen className="h-6 w-6" aria-hidden="true" />}
+            title={t('noProducts')}
+          />
+        )}
       </div>
-      {error ? <p role="alert" className="py-10 text-center text-gray-500">{t('productsLoadError')}</p> : products?.items.length ? <div className="grid grid-cols-1 md:grid-cols-3 gap-4 md:gap-6">{products.items.map((product) => <ProductCard key={product.id} product={product} />)}</div> : <p className="py-10 text-center text-gray-500">{t('noProducts')}</p>}
     </section>
   );
 }
+

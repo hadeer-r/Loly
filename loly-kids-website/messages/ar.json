@@ -49,7 +49,15 @@
     "product": "منتج",
     "seller": "البائع",
     "games":"تشكيلة متنوعه من الالعاب",
-    "noProducts":"لا توجد منتجات متاحة حاليًا."
+    "noProducts":"لا توجد منتجات متاحة حاليًا.",
+    "productsLoadError": "تعذر تحميل المنتجات. يرجى المحاولة مرة أخرى.",
+    "trustedByFamilies": "محبوب من العائلات في جميع أنحاء مصر",
+    "testimonial1Quote": "خامات القطن رائعة جدًا وناعمة ومريحة لطفلي طوال اليوم. أنصح بشدة بمتجر لولي كيدز!",
+    "testimonial1Author": "سارة أحمد",
+    "testimonial2Quote": "ألوان جميلة ومقاسات مضبوطة وتوصيل سريع حتى باب المنزل. أصبح متجري المفضل لملابس أطفالي.",
+    "testimonial2Author": "نورهان محمود",
+    "testimonial3Quote": "تغليف أنيق وأقمشة متينة تحافظ على نعومتها حتى بعد الغسيل المتكرر. علامة تستحق ثقة الأمهات.",
+    "testimonial3Author": "مريم حسن"
   },
   "LolyLogo": {
     "lolyKidsLogo": "شعار لولي كيدز"
@@ -89,7 +97,11 @@
     "switchLanguageToArabic": "التبديل إلى العربية",
     "switchLanguageToEnglish": "التبديل إلى الإنجليزية",
     "loggingOut": "جارٍ تسجيل الخروج...",
-    "ageRangesAlias": "الفئات العمرية"
+    "ageRangesAlias": "الفئات العمرية",
+    "storeName": "متجر لولي كيدز",
+    "products": "المنتجات",
+    "mainNavigation": "التنقل الرئيسي",
+    "categoriesNavigation": "فئات المنتجات"
   },
   "Profile": {
     "profile": "الملف الشخصي",

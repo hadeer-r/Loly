@@ -1,3 +1,4 @@
+import { useTranslations } from 'next-intl';
 import { Link } from '../../i18n/navigation';
 
 interface Category {
@@ -10,19 +11,24 @@ interface CategoriesNavProps {
   categories: Category[];
 }
 
-export default function CategoriesNav({
-  categories,
-}: CategoriesNavProps) {
+export default function CategoriesNav({ categories }: CategoriesNavProps) {
+  const t = useTranslations('Navbar');
+
+  if (!categories.length) return null;
+
   return (
-    <div className="bg-white border-t border-gray-50 hidden md:block">
-      <div className="max-w-7xl mx-auto overflow-x-auto no-scrollbar">
-        <ul className="flex justify-center gap-8 py-3 text-gray-500 font-medium text-[13px] whitespace-nowrap px-4">
+    <div
+      aria-label={t('categoriesNavigation')}
+      className="hidden md:block border-t border-border-subtle/80 bg-surface-page/80"
+    >
+      <div className="mx-auto max-w-7xl overflow-x-auto no-scrollbar px-4 sm:px-6">
+        <ul className="flex items-center justify-center gap-2 py-2 whitespace-nowrap">
           {categories.map((category) => (
-            <li
-              key={category.id}
-              className="hover:text-loly-rose cursor-pointer transition-colors font-serif text-[17px] capitalize"
-            >
-              <Link href={`/clothes/?categoryId=${category.id}`}>
+            <li key={category.id}>
+              <Link
+                href={`/clothes/?categoryId=${category.id}`}
+                className="inline-flex min-h-8 items-center rounded-full px-3.5 py-1 text-xs lg:text-[13px] font-medium capitalize text-ink-secondary transition-colors hover:bg-brand-primary-soft hover:text-brand-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-primary"
+              >
                 {category.name}
               </Link>
             </li>
