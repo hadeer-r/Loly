@@ -27,6 +27,7 @@ export function toBody(values: ProductValues): CreateProductBody {
       id: variantId,
       size: variant.size || null,
       color: variant.color || null,
+      priceDelta:values.basePrice-variant.priceDelta
     })),
   };
 
