@@ -1,42 +1,40 @@
+import { cookies } from 'next/headers';
 import Navbar from '../../../../components/Navbar';
 import AdminNavbar from '../../../../components/adminNavbar';
 import SupportNavbar from '../../../../components/supportNavbar';
 import Footer from '../../../../components/Footer';
-import { getMe } from '../../../../features/profile/api/getMe';
 import { getAdminMe } from '../../../../features/profile/api/getAdmin';
-import { getCategoriesApi } from '../../../../features/categories/api/getCategories';
+import { getCachedCategories } from '../../../../features/categories/api/getCachedCategories';
 import serverApi from '../../../../axios/apiServer';
 import { Category } from '../../../../features/categories/categories.types';
+import { routing } from '../../../../i18n/routing';
 
 export default async function StoreLayout({
   children,
+  params,
 }: {
   children: React.ReactNode;
+  params: Promise<{ locale: string }>;
 }) {
-  let currentUser = null;
-  let categories:Category[] = [];
+  const { locale: rawLocale } = await params;
+  const locale = routing.locales.includes(
+    rawLocale as (typeof routing.locales)[number]
+  )
+    ? rawLocale
+    : routing.defaultLocale;
 
-  try {
-    currentUser = await getMe({ client: serverApi });
-  } catch {
-    currentUser = null;
-  }
+  const cookieStore = await cookies();
+  const hasAccessToken = Boolean(cookieStore.get('loly_access')?.value);
 
-  // Admin accounts are exposed by the admin auth endpoint rather than `me`.
-  if (!currentUser) {
-    try {
-      const currentAdmin = await getAdminMe({ client: serverApi });
-      currentUser = currentAdmin?.user ?? null;
-    } catch {
-      currentUser = null;
-    }
-  }
+  const [userResult, categoriesResult] = await Promise.allSettled([
+    hasAccessToken ? getAdminMe({ client: serverApi }) : Promise.resolve(null),
+    getCachedCategories(locale),
+  ]);
 
-  try {
-    categories = await getCategoriesApi({ client: serverApi });
-  } catch {
-    categories = [];
-  }
+  const currentUser =
+    userResult.status === 'fulfilled' ? (userResult.value?.user ?? null) : null;
+  const categories: Category[] =
+    categoriesResult.status === 'fulfilled' ? categoriesResult.value : [];
 
   return (
     <>

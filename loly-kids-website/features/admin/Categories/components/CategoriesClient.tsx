@@ -1,15 +1,22 @@
 'use client';
 
 
+import dynamic from 'next/dynamic';
 import { useTranslations } from 'next-intl';
 import { useMemo, useState } from 'react';
 import { FaSearch } from 'react-icons/fa';
 import { Pencil, Plus, Trash2 } from 'lucide-react';
 import { useCategories } from '../hooks/useCategories';
-import CategoryFormDialog from './CategoryFormDialog';
-import DeleteCategoryDialog from './DeleteCategoryDialog';
 import { AdminCategory } from '../categories.types';
 import { CategoriesTable } from './categoriesTable';
+
+const CategoryFormDialog = dynamic(() => import('./CategoryFormDialog'), {
+  ssr: false,
+});
+
+const DeleteCategoryDialog = dynamic(() => import('./DeleteCategoryDialog'), {
+  ssr: false,
+});
 
 export default function CategoriesClient() {
   const t = useTranslations("AdminCategories");

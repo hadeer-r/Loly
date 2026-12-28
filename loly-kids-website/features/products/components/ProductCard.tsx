@@ -3,17 +3,14 @@ import { useTranslations } from 'next-intl';
 // features/products/components/ProductCard.tsx
 import Image from 'next/image';
 import { Link } from '../../../i18n/navigation';
-import { FaShoppingCart } from 'react-icons/fa';
 import { APIURL } from '../../../constant/api';
 import type { Product } from '../products.types';
-import { useAddToCart } from '../../cart/hooks/useAddToCart';
 
 export default function ProductCard({ product }: { product: Product }) {
   const t = useTranslations("Products");
   const { id, name, basePrice, minEffectivePrice: min, maxEffectivePrice: max } = product;
   const onSale = max < basePrice;
   const href = `/products/${id}`;
-  const addToCart = useAddToCart();
 
 
   return (
