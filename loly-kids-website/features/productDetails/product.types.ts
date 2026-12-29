@@ -5,6 +5,7 @@ export interface ProductImage {
   width: number;
   height: number;
   sortOrder: number;
+  variantId: string | null;
 }
 
 export interface ProductVideo {

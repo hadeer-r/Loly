@@ -14,8 +14,8 @@ import VariantFields, { emptyVariant } from './VariantFields';
 import { ProductDetails } from '../../../productDetails/product.types';
 import { AdminCategory } from '../../Categories/categories.types';
 import { useState } from 'react';
-import { useSaveProduct } from '../hooks/useSaveProduct';
-import ImagesField from './ImagesField';
+import { useSaveProduct, type PendingProductImage } from '../hooks/useSaveProduct';
+import ImagesField, { type ImageVariantOption } from './ImagesField';
 import { useAdminProductOptionsAndProduct } from '../hooks/useAdminProduct';
 import { AdminProductDetails } from '../products.types';
 import { translateMessage } from "../../../../i18n/translate-message";
@@ -76,8 +76,9 @@ function ProductForm({ product, categories, ageRanges, onClose }: {
   const allCategories = categories.filter((c) => c.isActive || c.id === product?.primaryCategoryId);
   console.log("productAdd",product)
   const [original] = useState(() => toValues(product));
-  const [files, setFiles] = useState<File[]>([]);
+  const [files, setFiles] = useState<PendingProductImage[]>([]);
   const [removed, setRemoved] = useState<string[]>([]);
+  const [variantOverrides, setVariantOverrides] = useState<Record<string, string | null>>({});
 
   const { register, control, handleSubmit, setError, formState: { errors } } = useForm<ProductValues>({
     resolver: zodResolver(productSchema(allCategories)),
@@ -86,8 +87,37 @@ function ProductForm({ product, categories, ageRanges, onClose }: {
   const { mutate, isPending } = useSaveProduct(setError);
   const needsDeposit = useWatch({ control, name: 'isDepositRequired' });
   const sourceLanguage = useWatch({ control, name: 'sourceLanguage' });
+  const watchedVariants = useWatch({ control, name: 'variants' });
 
-  const onSubmit = handleSubmit((values) =>
+  const assignableVariants: ImageVariantOption[] = (watchedVariants ?? [])
+    .filter((v): v is typeof v & { variantId: string } => Boolean(v.variantId))
+    .map((v) => ({
+      id: v.variantId,
+      sku: v.sku,
+      size: v.size || null,
+      color: v.color || null,
+    }));
+
+  const onSubmit = handleSubmit((values) => {
+    const validVariantIds = new Set(
+      values.variants.map((v) => v.variantId).filter((v): v is string => Boolean(v))
+    );
+
+    const normalizedFiles = files.map((item) => ({
+      file: item.file,
+      variantId: item.variantId && validVariantIds.has(item.variantId) ? item.variantId : null,
+    }));
+
+    const imageVariantUpdates = (product?.images ?? [])
+      .filter((img) => !removed.includes(img.id))
+      .flatMap((img) => {
+        if (!Object.prototype.hasOwnProperty.call(variantOverrides, img.id)) return [];
+        const rawNext = variantOverrides[img.id];
+        const nextVariantId = rawNext && validVariantIds.has(rawNext) ? rawNext : null;
+        if (nextVariantId === (img.variantId ?? null)) return [];
+        return [{ imageId: img.id, variantId: nextVariantId }];
+      });
+
     mutate(
       {
         values,
@@ -96,12 +126,13 @@ function ProductForm({ product, categories, ageRanges, onClose }: {
           values: original,
           lastSortOrder: Math.max(0, ...product.images.map((i) => i.sortOrder)),
         },
-        newFiles: files,
+        newFiles: normalizedFiles,
         removedImageIds: removed,
+        imageVariantUpdates,
       },
       { onSuccess: onClose }
-    )
-  );
+    );
+  });
   const en=useLocale()==="en"
   return (
     <Dialog open onClose={isPending ? undefined : onClose} fullWidth maxWidth="md">
@@ -116,6 +147,16 @@ function ProductForm({ product, categories, ageRanges, onClose }: {
           <ImagesField
               images={(product?.images ?? []).filter((i) => !removed.includes(i.id))}
               files={files}
+              variants={assignableVariants}
+              variantOverrides={variantOverrides}
+              onChangeImageVariant={(imageId, variantId) =>
+                setVariantOverrides((old) => ({ ...old, [imageId]: variantId }))
+              }
+              onChangePendingVariant={(index, variantId) =>
+                setFiles((old) =>
+                  old.map((item, i) => (i === index ? { ...item, variantId } : item))
+                )
+              }
               onAdd={(added) => setFiles((old) => [...old, ...added])}
               onRemoveFile={(index) => setFiles((old) => old.filter((_, i) => i !== index))}
               onRemove={(id) => setRemoved((old) => [...old, id])}
