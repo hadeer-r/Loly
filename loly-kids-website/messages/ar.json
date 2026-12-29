@@ -233,6 +233,8 @@
     "signIn": "تسجيل الدخول",
     "signUp": "إنشاء حساب",
     "contactUs": "تواصل معنا",
+    "BuyGetOffers": "اشترى و احصل على المزيد",
+    "Packages":"الباقات",
     "home": "الرئيسية",
     "clothes": "المنتجات",
     "about": "من نحن",
@@ -263,8 +265,8 @@
     "switchLanguageToArabic": "التبديل إلى العربية",
     "switchLanguageToEnglish": "التبديل إلى الإنجليزية",
     "loggingOut": "جارٍ تسجيل الخروج...",
-    "ageRangesAlias": "الفئات العمرية"
-  },
+    "ageRangesAlias": "الفئات العمرية",
+    "Buy Get Offers":"اشترى و احصل على المزيد"  },
   "Profile": {
     "profile": "الملف الشخصي",
     "mamaLoly": "ماما لولي",

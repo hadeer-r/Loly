@@ -263,7 +263,9 @@
     "switchLanguageToArabic": "Switch language to Arabic",
     "switchLanguageToEnglish": "Switch language to English",
     "loggingOut": "Logging out...",
-    "ageRangesAlias": "AgeRanges"
+    "ageRangesAlias": "AgeRanges",
+    "Packages":"Packages",
+    "BuyGetOffers":"Buy Get Offers"
   },
   "Profile": {
     "profile": "Profile",
