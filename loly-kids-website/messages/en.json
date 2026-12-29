@@ -576,6 +576,7 @@
     "requiresCustomDelivery": "Requires custom delivery",
     "selectSize": "Select Size",
     "selectColor": "Select Color",
+    "sizeUnavailableForColor": "The selected size is unavailable for this color. Please select another size.",
     "outOfStock": "Out of Stock",
     "addToCart": "Add to Cart",
     "videos": "Videos",

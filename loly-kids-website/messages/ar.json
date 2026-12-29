@@ -576,6 +576,7 @@
     "requiresCustomDelivery": "يتطلب توصيلًا خاصًا",
     "selectSize": "اختر المقاس",
     "selectColor": "اختر اللون",
+    "sizeUnavailableForColor": "المقاس المحدد غير متوفر لهذا اللون. يرجى اختيار مقاس آخر.",
     "outOfStock": "غير متوفر",
     "addToCart": "أضف إلى السلة",
     "videos": "الفيديوهات",
