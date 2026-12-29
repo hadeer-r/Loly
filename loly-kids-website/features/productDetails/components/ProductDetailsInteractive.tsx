@@ -1,8 +1,12 @@
 'use client';
 
-import { useState, type ReactNode } from 'react';
+import { useMemo, useState, type ReactNode } from 'react';
 import type { ProductDetails } from '../product.types';
-import { getDisplayedProductImages } from '../utils/variant-images';
+import {
+  findVariantImage,
+  getAllProductImages,
+  getInitialMainImage,
+} from '../utils/variant-images';
 import ProductGallery from './ProductGallery';
 import ProductPurchase, {
   isSizeAvailableForColor,
@@ -18,42 +22,70 @@ export default function ProductDetailsInteractive({
   name: string;
   infoSlot: ReactNode;
 }) {
+  const allProductImages = useMemo(
+    () => getAllProductImages(product.images),
+    [product.images]
+  );
+
   const [size, setSize] = useState<string | null>(null);
   const [color, setColor] = useState<string | null>(null);
   const [sizeUnavailable, setSizeUnavailable] = useState(false);
-
-  const { activeColor, variant } = resolveVariantSelection(
-    product.variants,
-    size,
-    color
+  const [activeImageId, setActiveImageId] = useState<string | null>(
+    () => getInitialMainImage(allProductImages)?.id ?? null
   );
 
-  const displayedImages = getDisplayedProductImages(
-    product.images,
-    product.variants,
-    variant,
-    activeColor
-  );
-  const galleryKey = `${product.id}:${displayedImages.map((img) => img.id).join(',')}`;
+  const updateMainImageForSelection = (
+    nextSize: string | null,
+    nextColor: string | null
+  ) => {
+    const { activeColor, variant } = resolveVariantSelection(
+      product.variants,
+      nextSize,
+      nextColor
+    );
+    const matchedImage = findVariantImage(
+      allProductImages,
+      product.variants,
+      variant,
+      activeColor
+    );
+    if (matchedImage) {
+      setActiveImageId(matchedImage.id);
+    }
+  };
 
   const handleColorChange = (nextColor: string) => {
+    const nextSize =
+      size && !isSizeAvailableForColor(product.variants, nextColor, size)
+        ? null
+        : size;
+
     setColor(nextColor);
-    if (size && !isSizeAvailableForColor(product.variants, nextColor, size)) {
+    if (size && nextSize === null) {
       setSize(null);
       setSizeUnavailable(true);
     } else {
       setSizeUnavailable(false);
     }
+
+    updateMainImageForSelection(nextSize, nextColor);
   };
 
   const handleSizeChange = (nextSize: string | null) => {
     setSize(nextSize);
     setSizeUnavailable(false);
+    updateMainImageForSelection(nextSize, color);
   };
 
   return (
     <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-start">
-      <ProductGallery key={galleryKey} images={displayedImages} name={name} />
+      <ProductGallery
+        key={product.id}
+        images={allProductImages}
+        name={name}
+        activeImageId={activeImageId}
+        onSelectImage={setActiveImageId}
+      />
       <div className="space-y-8">
         {infoSlot}
         <ProductPurchase
