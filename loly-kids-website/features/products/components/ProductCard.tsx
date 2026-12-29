@@ -10,16 +10,24 @@ import { useAddToCart } from '../../cart/hooks/useAddToCart';
 
 export default function ProductCard({ product }: { product: Product }) {
   const t = useTranslations("Products");
-  const { id, name, basePrice, minEffectivePrice: min, maxEffectivePrice: max } = product;
+  const { id, name, basePrice, minEffectivePrice: min, maxEffectivePrice: max, activeOffer } = product;
   const onSale = max < basePrice;
+  const hasProductDiscountOffer = activeOffer?.type === 'ProductDiscount';
   const href = `/products/${id}`;
   const addToCart = useAddToCart();
-
+   console.log("product",product)
 
   return (
     <div className="group relative bg-white rounded-[2.5rem] border border-gray-100 p-4 hover:shadow-2xl transition-all font-serif">
-      {onSale && (
-        <span className="absolute top-6 start-6 z-10 bg-loly-rose text-white text-[10px] font-bold px-3 py-1 rounded-full">{t("sale")}</span>
+      {(onSale || hasProductDiscountOffer) && (
+        <div className="absolute top-6 start-6 z-10 flex flex-wrap items-center gap-1.5">
+          {onSale && (
+            <span className="bg-loly-rose text-white text-[10px] font-bold px-3 py-1 rounded-full">{t("sale")}</span>
+          )}
+          {hasProductDiscountOffer && (
+            <span className="bg-loly-rose text-white text-[10px] font-bold px-3 py-1 rounded-full">{t("offer")}</span>
+          )}
+        </div>
       )}
       <Link href={href} className="block relative aspect-square rounded-2xl overflow-hidden bg-gray-50 mb-4">
         {product.primaryImageCardUrl && (

@@ -692,6 +692,7 @@
     "maximumPrice": "Maximum price",
     "egp": "EGP",
     "sale": "SALE",
+    "offer": "OFFER",
     "outOfStock": "Out of stock",
     "showDetails": "Show Details",
     "emptyResults": "No products found.",

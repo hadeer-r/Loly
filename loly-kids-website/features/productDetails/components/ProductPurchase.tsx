@@ -25,13 +25,31 @@ export default function ProductPurchase({ product }: { product: ProductDetails }
 
   const variant = sizeVariants.find((v) => !colors.length || v.color === activeColor);
   const price = variant?.effectivePrice ?? product.basePrice;
+  const hasProductDiscount =
+    product.activeOffer?.type === 'ProductDiscount' &&
+    product.minDiscountedPrice !== null &&
+    product.maxDiscountedPrice !== null;
+  const discountedPriceText = hasProductDiscount
+    ? product.minDiscountedPrice === product.maxDiscountedPrice
+      ? `${product.minDiscountedPrice} ${t("egp")}`
+      : `${product.minDiscountedPrice} - ${product.maxDiscountedPrice} ${t("egp")}`
+    : null;
 
   return (
     <div className="space-y-6">
-      <div className="flex items-center gap-4">
-        <span className="text-3xl font-bold text-loly-sky">{price} {t("egp")}</span>
-        {price < product.basePrice && (
-          <span className="text-xl text-gray-300 line-through">{product.basePrice} {t("egp")}</span>
+      <div className="flex flex-wrap items-center gap-4">
+        {hasProductDiscount && discountedPriceText ? (
+          <>
+            <span className="text-3xl font-bold text-loly-sky">{discountedPriceText}</span>
+            <span className="text-xl text-gray-300 line-through">{price} {t("egp")}</span>
+          </>
+        ) : (
+          <>
+            <span className="text-3xl font-bold text-loly-sky">{price} {t("egp")}</span>
+            {price < product.basePrice && (
+              <span className="text-xl text-gray-300 line-through">{product.basePrice} {t("egp")}</span>
+            )}
+          </>
         )}
       </div>
 

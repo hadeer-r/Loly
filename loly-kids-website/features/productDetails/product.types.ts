@@ -37,12 +37,29 @@ export interface MultilingualProductFields {
   descriptionAr: string | null;
 }
 
+export type ActiveOfferType = 'ProductDiscount' | 'BuyGet' | 'PackagePrice';
+export type ActiveOfferDiscountType = 'Percentage' | 'FixedAmount';
+
+export interface ActiveOffer {
+  offerId: string;
+  type: ActiveOfferType;
+  name: string;
+  discountType: ActiveOfferDiscountType | null;
+  discountValue: number | null;
+  payQuantity: number | null;
+  freeQuantity: number | null;
+  endsAt: string;
+}
+
 export interface ProductDetails extends MultilingualProductFields {
   id: string;
   primaryCategoryId: string;
   name: string;
   description: string | null;
   basePrice: number;
+  minDiscountedPrice: number | null;
+  maxDiscountedPrice: number | null;
+  activeOffer: ActiveOffer | null;
   isDepositRequired: boolean;
   depositPrice: number | null;
   weightInGrams: number;
