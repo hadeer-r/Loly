@@ -9,11 +9,22 @@ import type { ProductValues } from '../schemas/schema';
 import { setFormErrors } from '../../../../lib/set-form-errors';
 import { toBody } from '../utils/to-body';
 
+export interface PendingProductImage {
+  file: File;
+  variantId: string | null;
+}
+
+export interface ImageVariantUpdate {
+  imageId: string;
+  variantId: string | null;
+}
+
 interface SaveInput {
   values: ProductValues;
   original?: { id: string; values: ProductValues; lastSortOrder: number };
-  newFiles: File[];
+  newFiles: PendingProductImage[];
   removedImageIds: string[];
+  imageVariantUpdates?: ImageVariantUpdate[];
 }
 
 const withoutStock = (v: ProductValues) => {
@@ -21,7 +32,13 @@ const withoutStock = (v: ProductValues) => {
   return JSON.stringify({ ...body, variants: body.variants.map((x) => ({ ...x, stockQuantity: 0 })) });
 };
 
-async function save({ values, original, newFiles, removedImageIds }: SaveInput) {
+async function save({
+  values,
+  original,
+  newFiles,
+  removedImageIds,
+  imageVariantUpdates = [],
+}: SaveInput) {
   let id = original?.id;
 
   if (!original) {
@@ -43,10 +60,17 @@ async function save({ values, original, newFiles, removedImageIds }: SaveInput) 
   }
 
   // the product is saved, so an image error must not make the user create it twice
+  const removedSet = new Set(removedImageIds);
+  const validVariantUpdates = imageVariantUpdates.filter((u) => !removedSet.has(u.imageId));
   const start = original?.lastSortOrder ?? 0;
   const results = await Promise.allSettled([
     ...removedImageIds.map((imageId) => actions.deleteImageApi(id!, imageId)),
-    ...newFiles.map((file, i) => actions.uploadImageApi(id!, file, start + i + 1)),
+    ...validVariantUpdates.map(({ imageId, variantId }) =>
+      actions.updateImageVariantApi(id!, imageId, variantId)
+    ),
+    ...newFiles.map((item, i) =>
+      actions.uploadImageApi(id!, item.file, start + i + 1, item.variantId)
+    ),
   ]);
 
   return { failedImages: results.filter((r) => r.status === 'rejected').length };
