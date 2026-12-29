@@ -3,7 +3,6 @@ import { useTranslations } from 'next-intl';
 // features/products/components/ProductCard.tsx
 import Image from 'next/image';
 import { Link } from '../../../i18n/navigation';
-import { FaShoppingCart } from 'react-icons/fa';
 import { APIURL } from '../../../constant/api';
 import type { Product } from '../products.types';
 import { useAddToCart } from '../../cart/hooks/useAddToCart';

@@ -1,15 +1,22 @@
 'use client';
 
 
+import dynamic from 'next/dynamic';
 import { useTranslations } from 'next-intl';
 import { useMemo, useState } from 'react';
 import { FaSearch } from 'react-icons/fa';
 import { Pencil, Plus, Trash2 } from 'lucide-react';
 import { useAgeRanges } from '../hooks/useGetAgeRanges';
 import type { AgeRange } from '../age-ranges.types';
-import AgeRangeFormDialog from './AgeRangeFormDialog';
-import DeleteAgeRangeDialog from './DeleteAgeRangeDialog';
 import AgeRangesContent from './AgeRangesContent';
+
+const AgeRangeFormDialog = dynamic(() => import('./AgeRangeFormDialog'), {
+  ssr: false,
+});
+
+const DeleteAgeRangeDialog = dynamic(() => import('./DeleteAgeRangeDialog'), {
+  ssr: false,
+});
 
 function formatDate(value: string) {
   const date = new Date(value);
