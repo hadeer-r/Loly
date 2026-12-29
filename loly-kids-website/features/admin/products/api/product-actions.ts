@@ -14,10 +14,27 @@ export const setPublicationApi = (id: string, isActive: boolean) => api.put(`${u
 export const updateStockApi = (id: string, variantId: string, stockQuantity: number) =>
   api.put(`${url(id)}/stock`, { variantId, stockQuantity });
 
-export const uploadImageApi = (id: string, file: File, sortOrder: number) => {
+export const uploadImageApi = (
+  id: string,
+  file: File,
+  sortOrder: number,
+  variantId?: string | null
+) => {
   const form = new FormData();
   form.append('file', file);
   form.append('sortOrder', String(sortOrder));
-  return api.post(`${url(id)}/images`, form, { headers: { 'Content-Type': 'multipart/form-data' } });
+  if (variantId) {
+    form.append('variantId', variantId);
+  }
+  return api.post(`${url(id)}/images`, form, {
+    headers: { 'Content-Type': 'multipart/form-data' },
+  });
 };
+
+export const updateImageVariantApi = (
+  id: string,
+  imageId: string,
+  variantId: string | null
+) => api.put(`${url(id)}/images/${imageId}/variant`, { variantId });
+
 export const deleteImageApi = (id: string, imageId: string) => api.delete(`${url(id)}/images/${imageId}`);
