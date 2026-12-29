@@ -46,7 +46,7 @@ const toValues = (p?: Loaded): ProductValues => {
       size: v.size ?? '',
       color: v.color ?? '',
       stockQuantity: v.stockQuantity,
-      priceDelta: v.priceDelta,
+      effectivePrice: v.effectivePrice,
     })) ?? [emptyVariant],
   };
 };

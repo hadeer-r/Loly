@@ -27,7 +27,6 @@ export function toBody(values: ProductValues): CreateProductBody {
       id: variantId,
       size: variant.size || null,
       color: variant.color || null,
-      priceDelta:variant.priceDelta-values.basePrice
     })),
   };
   console.log("shred",shared)

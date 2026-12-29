@@ -23,8 +23,8 @@ export interface ProductVariant {
   color: string | null;
   stockQuantity: number;
   isInStock: boolean;
-  priceDelta: number;
   effectivePrice: number;
+  discountedEffectivePrice:number | null
 }
 
 export type ProductLanguage = 'ar' | 'en';

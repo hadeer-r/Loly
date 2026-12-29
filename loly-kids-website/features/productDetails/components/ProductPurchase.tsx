@@ -10,6 +10,7 @@ import { useAddToCart } from '../../cart/hooks/useAddToCart';
 const unique = (values: (string | null)[]) => [...new Set(values.filter((v): v is string => !!v))];
 
 export default function ProductPurchase({ product }: { product: ProductDetails }) {
+  console.log("productPu",product)
   const t = useTranslations("ProductDetails");
   const addToCart = useAddToCart();
 
@@ -24,34 +25,90 @@ export default function ProductPurchase({ product }: { product: ProductDetails }
   const activeColor = colors.length === 1 ? colors[0] : color;
 
   const variant = sizeVariants.find((v) => !colors.length || v.color === activeColor);
-  const price = variant?.effectivePrice ?? product.basePrice;
-  const hasProductDiscount =
-    product.activeOffer?.type === 'ProductDiscount' &&
-    product.minDiscountedPrice !== null &&
-    product.maxDiscountedPrice !== null;
-  const discountedPriceText = hasProductDiscount
-    ? product.minDiscountedPrice === product.maxDiscountedPrice
-      ? `${product.minDiscountedPrice} ${t("egp")}`
-      : `${product.minDiscountedPrice} - ${product.maxDiscountedPrice} ${t("egp")}`
-    : null;
+const hasProductDiscount = product.activeOffer?.type === 'ProductDiscount';
+const hasVariants = product.variants.length > 0;
+const hasSelectedVariant = !!variant;
+
+const regularPrices = product.variants.map((v) => v.effectivePrice);
+
+const discountedPrices = product.variants
+  .map((v) => v.discountedEffectivePrice)
+  .filter((price): price is number => typeof price === 'number');
+
+const minRegularPrice = Math.min(...regularPrices);
+const maxRegularPrice = Math.max(...regularPrices);
+
+const minDiscountedPrice = discountedPrices.length && typeof product.minDiscountedPrice==='number'
+  ? product.minDiscountedPrice
+  : null;
+
+const maxDiscountedPrice = discountedPrices.length && typeof product.maxDiscountedPrice==='number'
+  ? product.maxDiscountedPrice
+  : null;
+
+const showFrom = (min: number, max: number) => min < max;
 
   return (
     <div className="space-y-6">
-      <div className="flex flex-wrap items-center gap-4">
-        {hasProductDiscount && discountedPriceText ? (
-          <>
-            <span className="text-3xl font-bold text-loly-sky">{discountedPriceText}</span>
-            <span className="text-xl text-gray-300 line-through">{price} {t("egp")}</span>
-          </>
-        ) : (
-          <>
-            <span className="text-3xl font-bold text-loly-sky">{price} {t("egp")}</span>
-            {price < product.basePrice && (
-              <span className="text-xl text-gray-300 line-through">{product.basePrice} {t("egp")}</span>
-            )}
-          </>
-        )}
-      </div>
+<div className="flex flex-wrap items-center gap-4">
+  {
+ !hasVariants && hasProductDiscount &&
+typeof product.minDiscountedPrice === 'number' ? (
+  <>
+    <span className="text-3xl font-bold text-loly-sky">
+      {product.minDiscountedPrice} {t('egp')}
+    </span>
+
+    <span className="text-xl text-gray-300 line-through">
+      {product.basePrice} {t('egp')}
+    </span>
+  </>
+) : !hasVariants ? (
+  <span className="text-3xl font-bold text-loly-sky">
+    {product.basePrice} {t('egp')}
+  </span>
+)  : 
+  hasSelectedVariant ? 
+  (
+    typeof variant.discountedEffectivePrice === 'number' ? (
+      <>
+        <span className="text-3xl font-bold text-loly-sky">
+          {variant.discountedEffectivePrice} {t('egp')}
+        </span>
+
+        <span className="text-xl text-gray-300 line-through">
+          {variant.effectivePrice} {t('egp')}
+        </span>
+      </>
+    ) : (
+      <span className="text-3xl font-bold text-loly-sky">
+        {variant.effectivePrice} {t('egp')}
+      </span>
+    )
+  ) :
+   hasProductDiscount &&
+    minDiscountedPrice !== null &&
+    maxDiscountedPrice !== null ? 
+    (
+    <>
+      <span className="text-xl text-gray-300 line-through">
+        {showFrom(minRegularPrice, maxRegularPrice) && `${t('from')} `}
+        {minRegularPrice} {t('egp')}
+      </span>
+
+      <span className="text-3xl font-bold text-loly-sky">
+        {showFrom(minDiscountedPrice, maxDiscountedPrice) && `${t('from')} `}
+        {minDiscountedPrice} {t('egp')}
+      </span>
+    </>
+  ) : 
+  (
+    <span className="text-3xl font-bold text-loly-sky">
+      {showFrom(minRegularPrice, maxRegularPrice) && `${t('from')} `}
+      {minRegularPrice} {t('egp')}
+    </span>
+  )}
+</div>
 
       <OptionPicker label={t("selectSize")} options={sizes} value={activeSize}
         onChange={(value) => { setSize(value); setColor(''); }} />

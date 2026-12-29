@@ -1,5 +1,3 @@
-
-'use client';
 import MuiPagination from '@mui/material/Pagination';
 import { useLocale } from 'next-intl';
 export default function Pagination({ page, totalPages, onChange }: { page: number; totalPages: number; onChange: (page: number) => void }) {
