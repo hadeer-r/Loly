@@ -192,9 +192,9 @@ function OfferForm({ offer, onClose }: { offer?: AdminOfferDetails; onClose: () 
             })}
             className="w-full rounded-2xl border-0 bg-gray-50 p-4 font-medium outline-none focus:ring-2 focus:ring-loly-sky"
           >
-            <option value={OfferType.ProductDiscount}>{t('types.productDiscount')}</option>
-            <option value={OfferType.BuyGet}>{t('types.buyGet')}</option>
-            <option value={OfferType.PackagePrice}>{t('types.packagePrice')}</option>
+            <option value={OfferType.ProductDiscount}>{t('types.ProductDiscount')}</option>
+            <option value={OfferType.BuyGet}>{t('types.BuyGet')}</option>
+            <option value={OfferType.PackagePrice}>{t('types.PackagePrice')}</option>
           </select>
         )}
       </label>

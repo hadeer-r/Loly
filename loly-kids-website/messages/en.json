@@ -272,6 +272,46 @@
     "orderHistory": "Order History",
     "emptyOrders": "You haven't placed any orders yet.",
     "startShopping": "Start Shopping",
+    "orders": {
+      "label": "Orders",
+      "orderDetails": "Order details",
+      "close": "Close",
+      "itemCount": "{count, plural, one {# item} other {# items}}",
+      "currency": "EGP",
+      "quantity": "Qty: {quantity}",
+      "subtotal": "Subtotal",
+      "discount": "Discount",
+      "total": "Total",
+      "deposit": "Deposit",
+      "remaining": "Remaining",
+      "shippingAddress": "Shipping Address",
+      "paymentMethods": {
+        "cashOnDelivery": "Cash on Delivery",
+        "instaPay": "InstaPay"
+      },
+      "statuses": {
+        "order": {
+          "pendingPayment": "Pending Payment",
+          "confirmed": "Confirmed",
+          "processing": "Processing",
+          "shipped": "Shipped",
+          "delivered": "Delivered"
+        },
+        "payment": {
+          "awaitingManualPayment": "Awaiting Manual Payment",
+          "unpaid": "Unpaid",
+          "paid": "Paid"
+        }
+      },
+      "pagination": {
+        "page": "Go to page {page}",
+        "first": "Go to first page",
+        "last": "Go to last page",
+        "next": "Go to next page",
+        "previous": "Go to previous page",
+        "ellipsis": "More pages"
+      }
+    },
     "addNew": "Add New",
     "addresses": "Addresses",
     "homeAddress": "Home Address",
@@ -290,7 +330,6 @@
     "aboutUs": "About Us",
     "myOrders": "My Orders",
     "settings": "Settings",
-    "orders": "Orders",
     "ordersManagement": "Orders Management",
     "inventory": "Inventory",
     "categories": "Categories",
