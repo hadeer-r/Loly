@@ -4,30 +4,57 @@ const normalizeColor = (color: string | null | undefined): string =>
   color?.trim().toLowerCase() ?? '';
 
 /**
- * Resolves which product images should be displayed in the gallery for the
- * current customer selection without making additional API requests:
- * 1. If a specific variant is selected and has images assigned to its `variantId`,
- *    display those images.
- * 2. Otherwise, if a color is active (from the selected variant or color picker)
- *    and any variant sharing that color has images, display those color-matched
- *    variant images (supports multi-size variants sharing one color).
- * 3. Otherwise, fall back to general product images (`variantId === null`).
- * 4. Never display images belonging to an unrelated variant or color.
+ * Returns the complete, deduplicated, sortOrder-sorted list of ALL product images
+ * (general + all variant-specific images) for the thumbnail gallery.
  */
-export function getDisplayedProductImages(
-  images: ProductImage[],
+export function getAllProductImages(images: ProductImage[]): ProductImage[] {
+  const seen = new Set<string>();
+  const uniqueImages: ProductImage[] = [];
+
+  for (const image of [...images].sort((a, b) => a.sortOrder - b.sortOrder)) {
+    if (!seen.has(image.id)) {
+      seen.add(image.id);
+      uniqueImages.push(image);
+    }
+  }
+
+  return uniqueImages;
+}
+
+/**
+ * Resolves the initial main image on page load:
+ * 1. First general image (`variantId === null`), if any exist.
+ * 2. Otherwise, the first available product image (even if variant-specific).
+ * 3. `null` only if the product has no images at all.
+ */
+export function getInitialMainImage(allProductImages: ProductImage[]): ProductImage | null {
+  if (!allProductImages.length) return null;
+
+  const firstGeneral = allProductImages.find(
+    (image) => (image.variantId ?? null) === null
+  );
+  return firstGeneral ?? allProductImages[0];
+}
+
+/**
+ * Finds the best matching image for a selected variant or color:
+ * 1. First image directly associated with `selectedVariant.id`.
+ * 2. Otherwise, if `selectedColor` (or `selectedVariant.color`) is present,
+ *    first image associated with any variant sharing that color.
+ * 3. Returns `null` when no matching image exists (caller preserves current main image).
+ */
+export function findVariantImage(
+  allProductImages: ProductImage[],
   variants: ProductVariant[],
   selectedVariant?: ProductVariant | null,
   selectedColor?: string | null
-): ProductImage[] {
-  const generalImages = images.filter((image) => (image.variantId ?? null) === null);
-
+): ProductImage | null {
   if (selectedVariant) {
-    const exactVariantImages = images.filter(
+    const exactMatch = allProductImages.find(
       (image) => image.variantId === selectedVariant.id
     );
-    if (exactVariantImages.length > 0) {
-      return exactVariantImages;
+    if (exactMatch) {
+      return exactMatch;
     }
   }
 
@@ -40,14 +67,14 @@ export function getDisplayedProductImages(
     );
 
     if (sameColorVariantIds.size > 0) {
-      const colorImages = images.filter(
+      const colorMatch = allProductImages.find(
         (image) => image.variantId !== null && sameColorVariantIds.has(image.variantId)
       );
-      if (colorImages.length > 0) {
-        return colorImages;
+      if (colorMatch) {
+        return colorMatch;
       }
     }
   }
 
-  return generalImages;
+  return null;
 }
