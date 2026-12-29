@@ -274,6 +274,46 @@
     "orderHistory": "سجل الطلبات",
     "emptyOrders": "لم تضع أي طلبات بعد.",
     "startShopping": "ابدأ التسوق",
+    "orders": {
+      "label": "الطلبات",
+      "orderDetails": "تفاصيل الطلب",
+      "close": "إغلاق",
+      "itemCount": "{count, plural, zero {# قطعة} one {قطعة واحدة} two {قطعتان} few {# قطع} many {# قطعة} other {# قطعة}}",
+      "currency": "ج.م.",
+      "quantity": "الكمية: {quantity}",
+      "subtotal": "المجموع الفرعي",
+      "discount": "الخصم",
+      "total": "الإجمالي",
+      "deposit": "العربون",
+      "remaining": "المتبقي",
+      "shippingAddress": "عنوان الشحن",
+      "paymentMethods": {
+        "cashOnDelivery": "الدفع عند الاستلام",
+        "instaPay": "إنستا باي"
+      },
+      "statuses": {
+        "order": {
+          "pendingPayment": "بانتظار الدفع",
+          "confirmed": "مؤكد",
+          "processing": "قيد التجهيز",
+          "shipped": "تم الشحن",
+          "delivered": "تم التسليم"
+        },
+        "payment": {
+          "awaitingManualPayment": "بانتظار تأكيد الدفع اليدوي",
+          "unpaid": "غير مدفوع",
+          "paid": "مدفوع"
+        }
+      },
+      "pagination": {
+        "page": "الانتقال إلى الصفحة {page}",
+        "first": "الانتقال إلى الصفحة الأولى",
+        "last": "الانتقال إلى الصفحة الأخيرة",
+        "next": "الانتقال إلى الصفحة التالية",
+        "previous": "الانتقال إلى الصفحة السابقة",
+        "ellipsis": "صفحات إضافية"
+      }
+    },
     "addNew": "إضافة جديد",
     "addresses": "العناوين",
     "homeAddress": "عنوان المنزل",
@@ -292,7 +332,6 @@
     "aboutUs": "من نحن",
     "myOrders": "طلباتي",
     "settings": "الإعدادات",
-    "orders": "الطلبات",
     "ordersManagement": "إدارة الطلبات",
     "inventory": "المخزون",
     "categories": "الفئات",
