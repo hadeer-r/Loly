@@ -9,6 +9,9 @@ export enum DiscountType {
   FixedAmount = 1,
 }
 
+export type OfferTypeResponse = 'ProductDiscount' | 'BuyGet' | 'PackagePrice';
+export type DiscountTypeResponse = 'Percentage' | 'FixedAmount';
+
 export interface OfferPackageItem {
   productId: string;
   variantId: string | null;
@@ -17,14 +20,14 @@ export interface OfferPackageItem {
 
 export interface OfferCommonFields {
   id: string;
-  type: OfferType;
+  type: OfferTypeResponse;
   name: string;
   description: string | null;
   startAt: string;
   endAt: string;
   isFeatured: boolean;
   isActive: boolean;
-  discountType?: DiscountType | null;
+  discountType?: DiscountTypeResponse | DiscountType | null;
   discountValue?: number | null;
   payQuantity?: number | null;
   freeQuantity?: number | null;
@@ -60,30 +63,17 @@ export type CreateAdminOfferRequest =
       discountType: DiscountType;
       discountValue: number;
       productIds: string[];
-      payQuantity?: null;
-      freeQuantity?: null;
-      packagePrice?: null;
-      packageItems?: [];
     })
   | (OfferWriteCommon & {
       type: OfferType.BuyGet;
       payQuantity: number;
       freeQuantity: number;
       productIds: string[];
-      discountType?: null;
-      discountValue?: null;
-      packagePrice?: null;
-      packageItems?: [];
     })
   | (OfferWriteCommon & {
       type: OfferType.PackagePrice;
       packagePrice: number;
       packageItems: OfferPackageItem[];
-      discountType?: null;
-      discountValue?: null;
-      payQuantity?: null;
-      freeQuantity?: null;
-      productIds?: [];
     });
 
 export type UpdateAdminOfferRequest = CreateAdminOfferRequest;

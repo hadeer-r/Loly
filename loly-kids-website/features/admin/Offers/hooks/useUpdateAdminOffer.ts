@@ -25,9 +25,11 @@ export const useUpdateAdminOffer = (setError: UseFormSetError<OfferFormValues>) 
         queryClient.invalidateQueries({ queryKey: adminOfferKeys.details(id) }),
       ]);
     },
-    onError: (error, { body }) => {
-      handleOfferError(error, body as unknown as OfferFormValues, setError, (key) => t(key));
-      toast.error(t('saveError'));
+    onError: (error) => {
+      const result = handleOfferError(error, setError, (key) => t(key));
+      if (!result.isGlobal) {
+        toast.error(t('saveError'));
+      }
     },
   });
 };

@@ -29,6 +29,7 @@ export default function OffersClient() {
       offer.name.toLowerCase().includes(searchValue),
     );
   }, [query.data?.items, search]);
+  console.log("offers",offers)
 
   const closeForm = () => {
     setIsCreateOpen(false);
