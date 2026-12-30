@@ -1,4 +1,12 @@
 // cart.types.ts
+export const CART_ITEM_TYPE = {
+  Product: 1,
+  Package: 2,
+} as const;
+
+export type CartItemTypeCode =
+  (typeof CART_ITEM_TYPE)[keyof typeof CART_ITEM_TYPE];
+
 export interface CartPackageComponent {
   productId: string;
   productName: string;
@@ -18,7 +26,7 @@ export interface CartItemIssue {
 
 export interface CartItem {
   id: string;
-  itemType: string;
+  itemType: string | number;
   productId: string | null;
   variantId: string | null;
   packageOfferId: string | null;
@@ -53,7 +61,7 @@ export interface PackageItemSelectionRequest {
 }
 
 export interface AddCartItemBody {
-  itemType: number | 'Product' | 'Package';
+  itemType: CartItemTypeCode;
   productId: string | null;
   variantId: string | null;
   packageOfferId: string | null;

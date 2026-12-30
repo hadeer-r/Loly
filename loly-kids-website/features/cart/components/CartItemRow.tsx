@@ -22,11 +22,13 @@ export default function CartItemRow({ item }: { item: CartItem }) {
   const setQuantity = (quantity: number) => update.mutate({ id: item.id, quantity });
 
   const isPackage =
-    item.itemType === 'Package' || Boolean(item.packageOfferId);
+    item.itemType === 'Package' ||
+    Number(item.itemType) === 2 ||
+    Boolean(item.packageOfferId);
   const packageComponents = item.packageComponents ?? [];
   const mainImageUrl =
-    item.imageCardUrl ||
-    packageComponents.find((c) => c.imageCardUrl)?.imageCardUrl ||
+    item.imageCardUrl?.trim() ||
+    packageComponents.find((c) => c.imageCardUrl?.trim())?.imageCardUrl?.trim() ||
     null;
 
   const issueMessages = (item.issues ?? [])

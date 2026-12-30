@@ -117,9 +117,10 @@ export default function PackageDetailsView({ offer }: { offer: PublicOffer }) {
                 : item.isInStock;
 
               const displayImage =
-                previewImages[index] ||
-                item.variantImageCardUrl ||
-                item.primaryImageCardUrl;
+                previewImages[index]?.trim() ||
+                item.variantImageCardUrl?.trim() ||
+                item.primaryImageCardUrl?.trim() ||
+                null;
 
               return (
                 <article
@@ -133,9 +134,9 @@ export default function PackageDetailsView({ offer }: { offer: PublicOffer }) {
                   <div className="flex flex-col sm:flex-row gap-5">
                     <Link
                       href={`/products/${item.productId}`}
-                      className="relative h-32 w-32 sm:h-36 sm:w-36 shrink-0 overflow-hidden rounded-2xl bg-gray-50 border border-gray-100 self-center sm:self-start"
+                      className="relative flex items-center justify-center h-32 w-32 sm:h-36 sm:w-36 shrink-0 overflow-hidden rounded-2xl bg-gray-50 border border-gray-100 self-center sm:self-start"
                     >
-                      {displayImage && (
+                      {displayImage ? (
                         <Image
                           src={mediaUrl(displayImage)}
                           alt={item.productName}
@@ -143,6 +144,8 @@ export default function PackageDetailsView({ offer }: { offer: PublicOffer }) {
                           sizes="144px"
                           className="object-cover"
                         />
+                      ) : (
+                        <FaBoxOpen className="text-gray-300" size={28} />
                       )}
                     </Link>
 
