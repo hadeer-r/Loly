@@ -7,7 +7,7 @@ import { FaPlus, FaTrash } from 'react-icons/fa';
 import type { ProductValues } from '../schemas/schema';
 import Field from './Field';
 
-export const emptyVariant = {variantId:null, sku: '', size: '', color: '', stockQuantity: 0, priceDelta: 0 };
+export const emptyVariant = {variantId:null, sku: '', size: '', color: '', stockQuantity: 0, effectivePrice: 0 };
 
 export default function VariantFields({ control, register, errors }: {
   control: Control<ProductValues>;
@@ -32,7 +32,7 @@ export default function VariantFields({ control, register, errors }: {
           <Field label={t("size")} error={errors.variants?.[i]?.size?.message} {...register(`variants.${i}.size`)} />
           <Field label={t("color")} error={errors.variants?.[i]?.color?.message} {...register(`variants.${i}.color`)} />
           <Field label={t("stock")} type="number" error={errors.variants?.[i]?.stockQuantity?.message} {...register(`variants.${i}.stockQuantity`, num)} />
-          <Field label={t("priceAdjustment")} type="number" step="0.01" error={errors.variants?.[i]?.priceDelta?.message} {...register(`variants.${i}.priceDelta`, num)} />
+          <Field label={t("priceAdjustment")} type="number" step="0.01" error={errors.variants?.[i]?.effectivePrice?.message} {...register(`variants.${i}.effectivePrice`, num)} />
           {fields.length > 1 && (
             <button type="button" aria-label={t("removeVariant")} onClick={() => remove(i)} className="self-end p-3 text-red-400">
               <FaTrash />

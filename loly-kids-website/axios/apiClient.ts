@@ -69,6 +69,7 @@ api.interceptors.response.use(
     const originalRequest =
       error.config as InternalAxiosRequestConfig & {
         _retry?: boolean;
+        _skipAuthRefresh?: boolean;
       };
       if (error.response?.data?.code === WRONG_PASSWORD_CODE) {
         return Promise.reject(error);
@@ -76,7 +77,8 @@ api.interceptors.response.use(
     if (
       error.response?.status !== 401 ||
       !originalRequest ||
-      originalRequest._retry
+      originalRequest._retry ||
+      originalRequest._skipAuthRefresh
     ) {
       return Promise.reject(error);
     }

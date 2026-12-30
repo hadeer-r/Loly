@@ -29,7 +29,7 @@ export function toBody(values: ProductValues): CreateProductBody {
       color: variant.color || null,
     })),
   };
-
+  console.log("shred",shared)
   if (sourceLanguage === 'en') {
     return {
       ...shared,

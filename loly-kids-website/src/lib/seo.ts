@@ -3,7 +3,7 @@ import { getMessages } from 'next-intl/server';
 
 export type Locale = 'ar' | 'en';
 export type SeoPage =
-  | 'home' | 'about' | 'contact' | 'products' | 'product' | 'cart' | 'checkout'
+  | 'home' | 'about' | 'contact' | 'products' | 'product' | 'packages' | 'package' | 'buyGet' | 'buyGetDetails' | 'cart' | 'checkout'
   | 'confirmation' | 'login' | 'signup' | 'forgotPassword' | 'resetPassword'
   | 'verifyEmail' | 'resendVerification' | 'signupSuccess' | 'profile'
   | 'legacyResetPassword' | 'userReview' | 'productDemo' | 'adminAgeRanges' | 'adminRemoteZones'

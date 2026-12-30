@@ -66,6 +66,112 @@
       }
     }
   },
+  "AdminOffers": {
+    "pageTitle": "Flash Offers & Discounts",
+    "description": "Create and manage seasonal sales",
+    "createOffer": "Create New Offer",
+    "editOffer": "Edit Offer",
+    "deleteOffer": "Deactivate",
+    "deactivateOffer": "Deactivate Offer",
+    "deactivateTitle": "Deactivate Offer",
+    "deactivateConfirmation": "Deactivate “{name}”? It will no longer be available to customers.",
+    "deactivating": "Deactivating…",
+    "deactivateSuccess": "Offer deactivated",
+    "deactivateError": "Offer could not be deactivated.",
+    "offerType": "Offer Type",
+    "name": "Name",
+    "descriptionLabel": "Description",
+    "discountType": "Discount Type",
+    "discountValue": "Discount Value",
+    "payQuantity": "Pay Quantity",
+    "freeQuantity": "Free Quantity",
+    "packagePrice": "Package Price",
+    "packageItems": "Package Items",
+    "noPackageItems": "No package items added yet.",
+    "addPackageItem": "Add Package Item",
+    "packageProduct": "Product",
+    "selectProduct": "Select a product",
+    "variant": "Variant",
+    "anyVariant": "Any variant",
+    "alreadyAdded": "Already added",
+    "loadingVariants": "Loading variants…",
+    "variantsError": "Variants could not be loaded.",
+    "quantity": "Quantity",
+    "removeItem": "Remove",
+    "yes": "Yes",
+    "no": "No",
+    "startAt": "Start Date and Time",
+    "endAt": "End Date and Time",
+    "featured": "Featured",
+    "offerValue": "Offer Value",
+    "currency": "EGP",
+    "types": {
+      "ProductDiscount": "Product Discount",
+      "BuyGet": "Buy Get",
+      "PackagePrice": "Package Price"
+    },
+    "discountTypes": {
+      "percentage": "Percentage",
+      "fixedAmount": "Fixed Amount"
+    },
+    "products": "Products",
+    "selectedProducts": "{count, plural, one {# product selected} other {# products selected}}",
+    "selectedBadge": "Selected",
+    "removeProduct": "Remove {name}",
+    "selectedPackageItems": "{count, plural, one {# package item} other {# package items}}",
+    "loadingProducts": "Loading products…",
+    "productsError": "Products could not be loaded.",
+    "noProducts": "No products found.",
+    "active": "Active",
+    "inactive": "Inactive",
+    "status": "Status",
+    "actions": "Actions",
+    "showDetails": "Show offer details",
+    "hideDetails": "Hide offer details",
+    "searchPlaceholder": "Search offers by name…",
+    "loadingOffers": "Loading offers…",
+    "loadError": "Offers could not be loaded.",
+    "detailsError": "Offer details could not be loaded.",
+    "noOffers": "No offers have been created yet.",
+    "noMatchingOffers": "No matching offers found.",
+    "loadingOffer": "Loading offer…",
+    "saveChanges": "Save Changes",
+    "saving": "Saving…",
+    "cancel": "Cancel",
+    "tryAgain": "Try again",
+    "closeDialog": "Close dialog",
+    "createSuccess": "Offer created",
+    "updateSuccess": "Offer updated",
+    "saveError": "Offer could not be saved.",
+    "deleteError": "Offer could not be deleted.",
+    "errors": {
+      "typeImmutable": "An offer's type cannot be changed after creation.",
+      "concurrentUpdate": "This offer changed while you were editing it. Reload it and try again.",
+      "notFound": "The offer or one of its products could not be found. Reload the form and try again."
+    },
+    "validation": {
+      "nameRequired": "Name is required.",
+      "nameTooLong": "Name cannot exceed 300 characters.",
+      "descriptionTooLong": "Description cannot exceed 5,000 characters.",
+      "startRequired": "Enter a valid date and time.",
+      "invalidDate": "Enter a valid date and time.",
+      "endMustBeAfterStart": "End date must be later than the start date.",
+      "numberRequired": "Enter a valid number.",
+      "twoDecimals": "Use no more than two decimal places.",
+      "discountTypeRequired": "Select a discount type.",
+      "discountValuePositive": "Discount value must be greater than zero.",
+      "percentageMaximum": "Percentage discount cannot exceed 100%.",
+      "productRequired": "Select at least one product.",
+      "duplicateProduct": "Each product can only be selected once.",
+      "payQuantityMinimum": "Pay quantity must be an integer of at least 2.",
+      "freeQuantityMinimum": "Free quantity must be an integer of at least 1.",
+      "freeQuantityBelowPay": "Free quantity must be less than pay quantity.",
+      "packagePriceNonNegative": "Package price must be zero or greater.",
+      "packageItemRequired": "Add at least one package item.",
+      "quantityMinimum": "Quantity must be an integer of at least 1.",
+      "duplicatePackageItem": "This product and variant combination is already included."
+    }
+  },
   "Footer": {
     "shopping": "Shopping",
     "clothesCollection": "Clothes Collection",
@@ -161,7 +267,9 @@
     "switchLanguageToArabic": "Switch language to Arabic",
     "switchLanguageToEnglish": "Switch language to English",
     "loggingOut": "Logging out...",
-    "ageRangesAlias": "AgeRanges"
+    "ageRangesAlias": "AgeRanges",
+    "Packages":"Packages",
+    "BuyGetOffers":"Buy Get Offers"
   },
   "Profile": {
     "profile": "Profile",
@@ -170,6 +278,46 @@
     "orderHistory": "Order History",
     "emptyOrders": "You haven't placed any orders yet.",
     "startShopping": "Start Shopping",
+    "orders": {
+      "label": "Orders",
+      "orderDetails": "Order details",
+      "close": "Close",
+      "itemCount": "{count, plural, one {# item} other {# items}}",
+      "currency": "EGP",
+      "quantity": "Qty: {quantity}",
+      "subtotal": "Subtotal",
+      "discount": "Discount",
+      "total": "Total",
+      "deposit": "Deposit",
+      "remaining": "Remaining",
+      "shippingAddress": "Shipping Address",
+      "paymentMethods": {
+        "cashOnDelivery": "Cash on Delivery",
+        "instaPay": "InstaPay"
+      },
+      "statuses": {
+        "order": {
+          "pendingPayment": "Pending Payment",
+          "confirmed": "Confirmed",
+          "processing": "Processing",
+          "shipped": "Shipped",
+          "delivered": "Delivered"
+        },
+        "payment": {
+          "awaitingManualPayment": "Awaiting Manual Payment",
+          "unpaid": "Unpaid",
+          "paid": "Paid"
+        }
+      },
+      "pagination": {
+        "page": "Go to page {page}",
+        "first": "Go to first page",
+        "last": "Go to last page",
+        "next": "Go to next page",
+        "previous": "Go to previous page",
+        "ellipsis": "More pages"
+      }
+    },
     "addNew": "Add New",
     "addresses": "Addresses",
     "homeAddress": "Home Address",
@@ -188,7 +336,6 @@
     "aboutUs": "About Us",
     "myOrders": "My Orders",
     "settings": "Settings",
-    "orders": "Orders",
     "ordersManagement": "Orders Management",
     "inventory": "Inventory",
     "categories": "Categories",
@@ -543,6 +690,12 @@
     "removeImage": "Remove image",
     "remove": "Remove",
     "uploadProductImages": "Upload Product Images",
+    "generalImage": "General",
+    "variantImage": "Variant",
+    "imageVariant": "Image variant",
+    "generalImageOption": "General (All variants)",
+    "uploadForVariant": "Assign uploaded images to",
+    "saveProductToAssignVariants": "Images upload as general. Save the product first to assign images to specific variants.",
     "loadError": "Could not load data. Close and try again.",
     "loading": "Loading...",
     "name": "Name",
@@ -669,11 +822,13 @@
     "requiresCustomDelivery": "Requires custom delivery",
     "selectSize": "Select Size",
     "selectColor": "Select Color",
+    "sizeUnavailableForColor": "The selected size is unavailable for this color. Please select another size.",
     "outOfStock": "Out of Stock",
     "addToCart": "Add to Cart",
     "videos": "Videos",
     "image": "Image {number}",
-    "stockCountRemaining": "In Stock ({count} units left)"
+    "stockCountRemaining": "In Stock ({count} units left)",
+    "from":"From"
   },
   "Products": {
     "filterByAge": "Filter by Age:",
@@ -685,6 +840,7 @@
     "maximumPrice": "Maximum price",
     "egp": "EGP",
     "sale": "SALE",
+    "offer": "OFFER",
     "outOfStock": "Out of stock",
     "showDetails": "Show Details",
     "emptyResults": "No products found.",
@@ -697,6 +853,32 @@
     "year": "year",
     "years": "years",
     "from": "From"
+  },
+  "Packages": {
+    "pageTitle": "Packages & Bundles",
+    "pageSubtitle": "Explore curated kids sets at special package prices",
+    "packageBadge": "PACKAGE",
+    "featured": "FEATURED",
+    "egp": "EGP",
+    "itemsCount": "{count, plural, one {# item included} other {# items included}}",
+    "showDetails": "Show Details",
+    "emptyResults": "No packages are available right now.",
+    "loading": "Loading packages…",
+    "loadError": "Packages could not be loaded.",
+    "tryAgain": "Try again"
+  },
+  "PackageDetails": {
+    "packageBadge": "PACKAGE",
+    "egp": "EGP",
+    "backToPackages": "Back to Packages",
+    "includedItems": "Included in this Package",
+    "itemQuantity": "Quantity: {count}",
+    "preview": "Preview",
+    "addPackageToCart": "Add Package to Cart",
+    "addingToCart": "Adding…",
+    "noItems": "No products are listed in this package.",
+    "size":"Size",
+    "color":"Color"
   },
   "ConfirmOrder": {
     "loading": "Loading...",
@@ -753,12 +935,41 @@
     "sendMessage": "Send message",
     "successMessage": "Thank you! Your message has been sent to Loly Kids."
   },
+  
+  "BuyGet": {
+    "pageTitle": "Buy & Get Offers",
+    "pageSubtitle": "Explore our special products and enjoy our exclusive Buy & Get offers.",
+    "offerBadge": "Pay for {payQuantity}, Get {freeQuantity} Free",
+    "featured": "Featured",
+    "offerRule": "Buy {payQuantity}, Get {freeQuantity} Free",
+    "offerRuleDescription": "Purchase {payQuantity} eligible products and get {freeQuantity} additional product(s) for free.",
+    "productsCount": "{count, plural, =0 {No products} =1 {1 product} other {# products}}",
+    "showDetails": "View Details",
+    "emptyResults": "No offers are currently available.",
+    "loadError": "Something went wrong while loading offers.",
+    "tryAgain": "Try Again",
+    "loading": "Loading offers..."
+  },
+  "BuyGetDetails": {
+    "backToOffers": "Back to Offers",
+    "offerBadge": "Pay for {payQuantity}, Get {freeQuantity} Free",
+    "featured": "Featured",
+    "offerRule": "Buy {payQuantity}, Get {freeQuantity} Free",
+    "offerRuleDescription": "Purchase {payQuantity} eligible products and get {freeQuantity} additional product(s) for free.",
+    "eligibleProducts": "Products Included in This Offer",
+    "noProducts": "There are currently no products in this offer.",
+    "preview": "View Product",
+    "egp": "EGP"
+  
+},
   "SEO": {
     "home": { "title": "Children's Clothing, Toys & Everyday Essentials", "description": "Shop comfortable children's clothing, playful designs and thoughtful finds at Loly Kids. Discover styles selected for little ones and families across Egypt.", "keywords": "children's clothing Egypt, kids fashion, baby clothes, children's toys, Loly Kids" },
     "about": { "title": "Our Story and Values", "description": "Get to know Loly Kids, our focus on comfortable children's clothing, thoughtful design and helpful service for families across Egypt.", "keywords": "about Loly Kids, children's clothing Egypt, kids fashion brand, family shopping" },
     "contact": { "title": "Contact Our Customer Care Team", "description": "Have a question about Loly Kids products or an order? Send our team a message and we will be glad to help.", "keywords": "contact Loly Kids, customer care, kids clothing support, order help" },
     "products": { "title": "Shop Children's Clothing and Products", "description": "Browse children's clothing and everyday favorites at Loly Kids. Explore styles, sizes and products for your little ones.", "keywords": "shop kids clothes Egypt, children's clothing, baby fashion, kids products" },
     "product": { "title": "Children's Product Details", "description": "Explore product details, available options and current availability at Loly Kids.", "keywords": "children's clothing, kids product, baby fashion, Loly Kids" },
+    "packages": { "title": "Kids Clothing Packages & Bundles", "description": "Shop curated children's clothing and essentials packages at special bundle prices at Loly Kids.", "keywords": "kids clothing packages, bundles, children's offers, Loly Kids" },
+    "package": { "title": "Package Details", "description": "View included products, quantities and bundle pricing for this Loly Kids package.", "keywords": "package details, kids bundle, Loly Kids offers" },
     "cart": { "title": "Your Shopping Cart", "description": "Review the items in your Loly Kids shopping cart.", "keywords": "shopping cart, Loly Kids" },
     "checkout": { "title": "Secure Checkout", "description": "Complete your Loly Kids order with your delivery and payment details.", "keywords": "checkout, place an order, Loly Kids" },
     "confirmation": { "title": "Order Confirmation", "description": "View the confirmation and summary for your recent Loly Kids order.", "keywords": "order confirmation, Loly Kids order" },
@@ -783,6 +994,16 @@
     "adminProducts": { "title": "Manage Store Products", "description": "Manage products and catalog information in the Loly Kids administration area.", "keywords": "admin, product management, catalog" },
     "adminReviews": { "title": "Manage Customer Reviews", "description": "Review customer feedback in the Loly Kids administration area.", "keywords": "admin, customer reviews" },
     "supportOrders": { "title": "Customer Order Support", "description": "Review order information in the Loly Kids support workspace.", "keywords": "support, order support" },
-    "supportProducts": { "title": "Product and Inventory Support", "description": "Review product and inventory information in the Loly Kids support workspace.", "keywords": "support, product inventory" }
+    "supportProducts": { "title": "Product and Inventory Support", "description": "Review product and inventory information in the Loly Kids support workspace.", "keywords": "support, product inventory" },
+    "buyGet": {
+  "title": "Buy & Get Free Offers | Loly Kids",
+  "description": "Discover exclusive Buy & Get offers at Loly Kids. Shop kids' clothing and products and enjoy special deals with free items when purchasing eligible products.",
+  "keywords": "Buy and Get offers, kids clothing offers, kids clothes Egypt, Loly Kids deals, free kids products"
+},
+"buyGetDetails": {
+  "title": "Buy & Get Offer Details | Loly Kids",
+  "description": "Explore Loly Kids Buy & Get offer details, discover eligible kids' products, and learn how to enjoy special deals and free items.",
+  "keywords": "Buy & Get offer details, kids clothing deals, eligible kids products, Loly Kids offers"
+}
   }
 }

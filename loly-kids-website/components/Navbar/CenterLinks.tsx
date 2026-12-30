@@ -10,6 +10,8 @@ const navLinks = [
   { name: 'Products', href: '/products' },
   { name: 'About', href: '/about' },
   { name: 'Contact Us', href: '/contact' },
+  { name: 'Packages', href: '/packages' },
+  { name: 'Buy Get Offers', href: '/buy-get' },
 ];
 
 export default function CenterLinks() {

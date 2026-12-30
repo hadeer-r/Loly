@@ -3,9 +3,8 @@ import { notFound } from 'next/navigation';
 import { getProductApi } from '../../../../../../features/productDetails/api/getProduct';
 import serverApi from '../../../../../../axios/apiServer';
 import { toError } from '../../../../../../lib/errors';
-import ProductGallery from '../../../../../../features/productDetails/components/ProductGallery';
+import ProductDetailsInteractive from '../../../../../../features/productDetails/components/ProductDetailsInteractive';
 import ProductInfo from '../../../../../../features/productDetails/components/ProductInfo';
-import ProductPurchase from '../../../../../../features/productDetails/components/ProductPurchase';
 import ProductVideos from '../../../../../../features/productDetails/components/ProductVideos';
 import { createPageMetadata, siteUrl, type Locale } from '@/lib/seo';
 import { mediaUrl } from '../../../../../../features/productDetails/utils/media-url';
@@ -31,7 +30,9 @@ export async function generateMetadata({ params }: Props) {
   const description = locale === 'ar'
     ? product.descriptionAr?.trim() || product.description || undefined
     : product.descriptionEn?.trim() || product.description || undefined;
-  const image = [...product.images].sort((a, b) => a.sortOrder - b.sortOrder)[0];
+  const generalImages = product.images.filter((img) => (img.variantId ?? null) === null);
+  const metadataImages = generalImages.length > 0 ? generalImages : product.images;
+  const image = [...metadataImages].sort((a, b) => a.sortOrder - b.sortOrder)[0];
 
   return createPageMetadata(locale, 'product', `/products/${encodeURIComponent(id)}`, {
     title: name,
@@ -53,13 +54,11 @@ export default async function Page({ params }: Props) {
 
   return (
     <main className="md:w-[90%] mx-auto w-full px-4 md:px-6 py-10 md:py-20 text-start" dir={locale === 'ar' ? 'rtl' : 'ltr'}>
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-start">
-        <ProductGallery key={product.id} images={product.images} name={name} />
-        <div className="space-y-8">
-          <ProductInfo product={product} />
-          <ProductPurchase key={product.id} product={product} />
-        </div>
-      </div>
+      <ProductDetailsInteractive
+        product={product}
+        name={name}
+        infoSlot={<ProductInfo product={product} />}
+      />
       <ProductVideos videos={product.videos} />
     </main>
   );

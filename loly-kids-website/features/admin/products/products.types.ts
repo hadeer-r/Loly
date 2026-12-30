@@ -43,7 +43,7 @@ export interface CreateProductBody {
     size: string | null;
     color: string | null;
     stockQuantity: number; 
-    priceDelta: number }[];
+    effectivePrice: number }[];
 }
 
 export type CreateProductRequest = CreateProductBody;
@@ -54,7 +54,6 @@ export interface AdminProductVariant {
   size: string | null;
   color: string | null;
   stockQuantity: number;
-  priceDelta: number;
   effectivePrice: number;
   createdAt: string;
   updatedAt: string;

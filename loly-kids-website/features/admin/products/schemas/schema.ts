@@ -29,7 +29,7 @@ export const productSchema = (categories: AdminCategory[]) =>
             size: z.string().trim(),
             color: z.string().trim(),
             stockQuantity: num.int().min(0),
-            priceDelta: num,
+            effectivePrice: num,
           })
         )
         .min(1, 'Add at least one variant'),

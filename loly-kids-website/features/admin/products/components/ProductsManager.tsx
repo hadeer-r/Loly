@@ -1,23 +1,31 @@
 
 // components/ProductsManager.tsx
 'use client';
+import dynamic from 'next/dynamic';
 import { useTranslations } from 'next-intl';
 import { useState } from 'react';
 import { FaPlus } from 'react-icons/fa';
 import Pagination from '../../../products/components/Pagination';
 import { useAdminProducts } from '../hooks/useAdminProducts';
-import ProductFormDialog from './ProductFormDialog';
+import type { AdminProduct } from '../products.types';
 import ProductRow from './ProductRow';
 import StatsBar from './StatsBar';
 import { toError } from '../../../../lib/errors';
 
+const ProductFormDialog = dynamic(() => import('./ProductFormDialog'), {
+  ssr: false,
+});
+
+const DeleteProductDialog = dynamic(() => import('./DeleteProductDialog'), {
+  ssr: false,
+});
+
 export default function ProductsManager() {
   const t = useTranslations("AdminProducts");
   const [page, setPage] = useState(1);
-  const [isOpen, setIsOpen] = useState(false);
   const { data, error, isPending, refetch } = useAdminProducts(page);
   const [dialog, setDialog] = useState<string | 'new' | null>(null);
-  console.log("dtat",data)
+  const [deletingProduct, setDeletingProduct] = useState<AdminProduct | null>(null);
 
   return (
     <div className="min-h-screen bg-gray-50">
@@ -27,7 +35,7 @@ export default function ProductsManager() {
             <h1 className="text-3xl font-bold text-gray-800 font-serif">{t("title")}</h1>
             <p className="text-gray-400 text-sm">{t("description2")}</p>
           </div>
-          <button type="button" onClick={() => setDialog('new')}  className="flex items-center gap-2 bg-gray-900 text-white px-8 py-4 rounded-2xl font-bold hover:bg-loly-sky">
+          <button type="button" onClick={() => setDialog('new')} className="flex items-center gap-2 bg-gray-900 text-white px-8 py-4 rounded-2xl font-bold hover:bg-loly-sky">
             <FaPlus /> {t("addProduct")}</button>
         </div>
 
@@ -39,13 +47,26 @@ export default function ProductsManager() {
           <>
             <StatsBar products={data.items} />
             <div className="space-y-4">
-              {data.items.map((p) => <ProductRow key={p.id} product={p} onEdit={() => setDialog(p.id)} />)}
+              {data.items.map((p) => (
+                <ProductRow
+                  key={p.id}
+                  product={p}
+                  onEdit={() => setDialog(p.id)}
+                  onDelete={() => setDeletingProduct(p)}
+                />
+              ))}
             </div>
             <Pagination page={page} totalPages={Math.ceil(data.totalCount / data.pageSize)} onChange={setPage} />
           </>
         )}
       </main>
       {dialog && <ProductFormDialog productId={dialog === 'new' ? undefined : dialog} onClose={() => setDialog(null)} />}
+      {deletingProduct && (
+        <DeleteProductDialog
+          product={deletingProduct}
+          onClose={() => setDeletingProduct(null)}
+        />
+      )}
     </div>
   );
 }
