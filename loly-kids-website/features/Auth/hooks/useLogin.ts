@@ -29,7 +29,10 @@ export const useLogin = (setError: UseFormSetError<LoginValues>) => {
 
       if (user.role === 'Admin') {
         router.replace('/admin/products');
-      } else if (user.role === 'Customer') {
+      } else if (user.role === 'Support') {
+        router.replace('/support/products');
+      }
+      else if (user.role === 'Customer') {
         router.replace('/');
       }
 

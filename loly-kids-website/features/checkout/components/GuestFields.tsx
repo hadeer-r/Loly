@@ -14,11 +14,11 @@ const fields = [
   ['street', 'Street, Building, Apartment', 'text'],
 ] as const;
 
-export default function GuestFields({ register, errors, governorate, district, onGovernorateChange, onDistrictChange }: {
+export default function GuestFields({ register, errors, governorateId, districtId, onGovernorateChange, onDistrictChange }: {
   register: UseFormRegister<CheckoutValues>;
   errors: FieldErrors<CheckoutValues>;
-  governorate: string;
-  district: string;
+  governorateId: string;
+  districtId: string;
   onGovernorateChange: (value: string) => void;
   onDistrictChange: (value: string) => void;
 }) {
@@ -52,9 +52,15 @@ export default function GuestFields({ register, errors, governorate, district, o
         );
       })}
       <div className="contents">
-        <EgyptLocationFields idPrefix="checkout-guest" governorate={governorate} area={district} onGovernorateChange={onGovernorateChange} onAreaChange={onDistrictChange}
-          governorateError={errors.guest?.governorate?.message && translateMessage(errors.guest.governorate.message, 'Checkout', t)}
-          areaError={errors.guest?.district?.message && translateMessage(errors.guest.district.message, 'Checkout', t)} />
+        <EgyptLocationFields
+          idPrefix="checkout-guest"
+          governorateId={governorateId}
+          districtId={districtId}
+          onGovernorateChange={onGovernorateChange}
+          onDistrictChange={onDistrictChange}
+          governorateError={errors.guest?.governorateId?.message && translateMessage(errors.guest.governorateId.message, 'Checkout', t)}
+          districtError={errors.guest?.districtId?.message && translateMessage(errors.guest.districtId.message, 'Checkout', t)}
+        />
       </div>
     </div>
   );

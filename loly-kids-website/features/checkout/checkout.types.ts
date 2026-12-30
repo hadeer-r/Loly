@@ -14,11 +14,12 @@ export interface CheckoutBody {
     fullName: string;
     phone: string;
     email: string | null;
-    governorate: string;
-    district: string;
+    districtId: string;
     street: string;
     whatsAppPhone: string | null;
     countryCode: string | null;
+    governorate: string | null;
+    district: string | null;
   } | null;
 }
 export interface CheckoutPreview {
@@ -27,6 +28,7 @@ export interface CheckoutPreview {
   deliveryTier: string;
   subtotal: number;
   discountTotal: number;
+  shippingFee: number;
   depositTotal: number;
   payableTotal: number;
   hasBlockingIssues: boolean;
@@ -41,6 +43,7 @@ export interface Order {
   paymentMethodName: string;
   subtotal: number;
   discountTotal: number;
+  shippingFee?: number | null;
   depositTotal: number;
   payableTotal: number;
   shippingAddress: {

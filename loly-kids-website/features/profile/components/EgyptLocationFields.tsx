@@ -1,46 +1,129 @@
 'use client';
 
 import { useLocale, useTranslations } from 'next-intl';
-import governorates from '../../../data/egypt-geo/governorates.json';
-import areas from '../../../data/egypt-geo/areas.json';
+import { useDistricts, useGovernorates } from '../hooks/useLocations';
 
 type Props = {
-  governorate: string;
-  area: string;
+  governorateId: string;
+  districtId: string;
   onGovernorateChange: (value: string) => void;
-  onAreaChange: (value: string) => void;
+  onDistrictChange: (value: string) => void;
   governorateError?: string;
-  areaError?: string;
+  districtError?: string;
   idPrefix: string;
 };
 
-export default function EgyptLocationFields({ governorate, area, onGovernorateChange, onAreaChange, governorateError, areaError, idPrefix }: Props) {
+export default function EgyptLocationFields({
+  governorateId,
+  districtId,
+  onGovernorateChange,
+  onDistrictChange,
+  governorateError,
+  districtError,
+  idPrefix,
+}: Props) {
   const locale = useLocale();
   const t = useTranslations('Checkout');
-  const selectedGovernorate = governorates.find((item) => item.name_en === governorate);
-  const matchingAreas = selectedGovernorate ? areas.filter((item) => item.governorate_id === selectedGovernorate.id) : [];
-  const savedGovernorateIsUnknown = !!governorate && !selectedGovernorate;
-  const savedAreaIsUnknown = !!area && !matchingAreas.some((item) => item.name_en === area);
+  const governoratesQuery = useGovernorates();
+  const districtsQuery = useDistricts(governorateId);
+
+  const governorates = governoratesQuery.data ?? [];
+  const availableDistricts = (districtsQuery.data ?? []).filter(
+    (item) => item.shippingStatus === 'Available',
+  );
+
+  const localizedName = (item: { nameAr: string; nameEn: string }) =>
+    locale === 'ar' ? item.nameAr : item.nameEn;
+
+  const districtPlaceholder = !governorateId
+    ? t('selectArea')
+    : districtsQuery.isLoading
+      ? t('loadingAreas')
+      : availableDistricts.length === 0
+        ? t('noAvailableAreas')
+        : t('selectArea');
 
   return (
     <>
       <label htmlFor={`${idPrefix}-governorate`} className="block space-y-1">
         <span className="text-sm font-semibold text-gray-600">{t('governorate')}</span>
-        <select id={`${idPrefix}-governorate`} dir={locale === 'ar' ? 'rtl' : 'ltr'} value={governorate} onChange={(event) => onGovernorateChange(event.target.value)} aria-invalid={!!governorateError} className="w-full bg-gray-50 border border-loly-blue/30 rounded-full px-4 py-2 text-sm outline-none focus:border-loly-sky">
-          <option value="">{t('selectGovernorate')}</option>
-          {savedGovernorateIsUnknown && <option value={governorate}>{governorate}</option>}
-          {governorates.map((item) => <option key={item.id} value={item.name_en}>{locale === 'ar' ? item.name_ar : item.name_en}</option>)}
+        <select
+          id={`${idPrefix}-governorate`}
+          dir={locale === 'ar' ? 'rtl' : 'ltr'}
+          value={governorateId}
+          disabled={governoratesQuery.isLoading || governoratesQuery.isError}
+          onChange={(event) => onGovernorateChange(event.target.value)}
+          aria-invalid={!!governorateError}
+          className="w-full bg-gray-50 border border-loly-blue/30 rounded-full px-4 py-2 text-sm outline-none focus:border-loly-sky disabled:opacity-60"
+        >
+          <option value="">
+            {governoratesQuery.isLoading
+              ? t('loadingGovernorates')
+              : governorates.length === 0 && !governoratesQuery.isError
+                ? t('noGovernorates')
+                : t('selectGovernorate')}
+          </option>
+          {governorates.map((item) => (
+            <option key={item.id} value={item.id}>
+              {localizedName(item)}
+            </option>
+          ))}
         </select>
-        {governorateError && <span className="block text-sm text-red-500">{governorateError}</span>}
+        {governoratesQuery.isError && (
+          <span className="block text-xs text-red-500">
+            {t('governoratesLoadError')}{' '}
+            <button
+              type="button"
+              onClick={() => void governoratesQuery.refetch()}
+              className="font-bold underline"
+            >
+              {t('tryAgain')}
+            </button>
+          </span>
+        )}
+        {governorateError && (
+          <span className="block text-sm text-red-500">{governorateError}</span>
+        )}
       </label>
+
       <label htmlFor={`${idPrefix}-area`} className="block space-y-1">
         <span className="text-sm font-semibold text-gray-600">{t('area')}</span>
-        <select id={`${idPrefix}-area`} dir={locale === 'ar' ? 'rtl' : 'ltr'} value={area} disabled={!governorate} onChange={(event) => onAreaChange(event.target.value)} aria-invalid={!!areaError} className="w-full bg-gray-50 border border-loly-blue/30 rounded-full px-4 py-2 text-sm outline-none focus:border-loly-sky disabled:opacity-60">
-          <option value="">{t('selectArea')}</option>
-          {savedAreaIsUnknown && <option value={area}>{area}</option>}
-          {matchingAreas.map((item) => <option key={item.id} value={item.name_en}>{locale === 'ar' ? item.name_ar : item.name_en}</option>)}
+        <select
+          id={`${idPrefix}-area`}
+          dir={locale === 'ar' ? 'rtl' : 'ltr'}
+          value={districtId}
+          disabled={
+            !governorateId ||
+            districtsQuery.isLoading ||
+            districtsQuery.isError ||
+            availableDistricts.length === 0
+          }
+          onChange={(event) => onDistrictChange(event.target.value)}
+          aria-invalid={!!districtError}
+          className="w-full bg-gray-50 border border-loly-blue/30 rounded-full px-4 py-2 text-sm outline-none focus:border-loly-sky disabled:opacity-60"
+        >
+          <option value="">{districtPlaceholder}</option>
+          {availableDistricts.map((item) => (
+            <option key={item.id} value={item.id}>
+              {localizedName(item)}
+            </option>
+          ))}
         </select>
-        {areaError && <span className="block text-sm text-red-500">{areaError}</span>}
+        {governorateId && districtsQuery.isError && (
+          <span className="block text-xs text-red-500">
+            {t('areasLoadError')}{' '}
+            <button
+              type="button"
+              onClick={() => void districtsQuery.refetch()}
+              className="font-bold underline"
+            >
+              {t('tryAgain')}
+            </button>
+          </span>
+        )}
+        {districtError && (
+          <span className="block text-sm text-red-500">{districtError}</span>
+        )}
       </label>
     </>
   );

@@ -13,8 +13,8 @@ export const checkoutSchema = (isGuest: boolean, needsNotice: boolean) =>
         fullName: z.string().trim(),
         phone: z.string().trim(),
         email: z.string().trim(),
-        governorate: z.string().trim(),
-        district: z.string().trim(),
+        governorateId: z.string().trim(),
+        districtId: z.string().trim(),
         street: z.string().trim(),
         whatsAppPhone: z.string().trim(),
       }),
@@ -27,7 +27,7 @@ export const checkoutSchema = (isGuest: boolean, needsNotice: boolean) =>
       if (!isGuest) return;
 
       const g = v.guest;
-      (['fullName', 'governorate', 'district', 'street'] as const).forEach((key) => {
+      (['fullName', 'governorateId', 'districtId', 'street'] as const).forEach((key) => {
         if (!g[key]) add(['guest', key], 'This field is required');
       });
       if (!phone.test(g.phone)) add(['guest', 'phone'], 'Invalid phone number');

@@ -21,27 +21,51 @@ export default function AddressForm({ userId, address, onDone }: {
   const t = useTranslations("Profile");
   const { register, control, handleSubmit, setError, setValue, formState: { errors } } = useForm<AddressValues>({
     resolver: zodResolver(addressSchema),
-    defaultValues: address ?? { governorate: '', district: '', street: '', whatsAppPhone: '', isDefault: false },
+    defaultValues: address
+      ? {
+          governorateId: address.governorateId ?? '',
+          districtId: address.districtId ?? '',
+          street: address.street,
+          whatsAppPhone: address.whatsAppPhone,
+          isDefault: address.isDefault,
+        }
+      : { governorateId: '', districtId: '', street: '', whatsAppPhone: '', isDefault: false },
   });
   const create = useCreateAddress(setError);
   const update = useUpdateAddress(setError);
-  const governorate = useWatch({ control, name: 'governorate' }) ?? '';
-  const district = useWatch({ control, name: 'district' }) ?? '';
+  const governorateId = useWatch({ control, name: 'governorateId' }) ?? '';
+  const districtId = useWatch({ control, name: 'districtId' }) ?? '';
 
   const onSubmit = handleSubmit((values) => {
     if (create.isPending || update.isPending) return;
-    const body = { ...values, userId, countryCode: 'EG' };
+    const body = {
+      userId,
+      districtId: values.districtId,
+      street: values.street,
+      whatsAppPhone: values.whatsAppPhone,
+      countryCode: null,
+      isDefault: values.isDefault,
+      governorate: null,
+      district: null,
+    };
     if (address) update.mutate({ ...body, addressId: address.id }, { onSuccess: () => onDone() });
     else create.mutate(body, { onSuccess: (createdAddress) => onDone(createdAddress) });
   });
 
   return (
     <form onSubmit={onSubmit} noValidate className="space-y-3 border rounded-2xl p-4">
-      <EgyptLocationFields idPrefix="profile-address" governorate={governorate} area={district}
-        onGovernorateChange={(value) => { setValue('governorate', value, { shouldDirty: true, shouldValidate: true }); setValue('district', '', { shouldDirty: true, shouldValidate: true }); }}
-        onAreaChange={(value) => setValue('district', value, { shouldDirty: true, shouldValidate: true })}
-        governorateError={errors.governorate?.message && translateMessage(errors.governorate.message, 'Profile', t)}
-        areaError={errors.district?.message && translateMessage(errors.district.message, 'Profile', t)} />
+      <EgyptLocationFields
+        idPrefix="profile-address"
+        governorateId={governorateId}
+        districtId={districtId}
+        onGovernorateChange={(value) => {
+          setValue('governorateId', value, { shouldDirty: true, shouldValidate: true });
+          setValue('districtId', '', { shouldDirty: true, shouldValidate: true });
+        }}
+        onDistrictChange={(value) => setValue('districtId', value, { shouldDirty: true, shouldValidate: true })}
+        governorateError={errors.governorateId?.message && translateMessage(errors.governorateId.message, 'Profile', t)}
+        districtError={errors.districtId?.message && translateMessage(errors.districtId.message, 'Profile', t)}
+      />
       <TextField label={t("street")} error={errors.street?.message && (translateMessage(errors.street.message ?? '', "Profile", t))} {...register('street')} />
       <TextField label={t("whatsappPhone")} type="tel" error={errors.whatsAppPhone?.message && (translateMessage(errors.whatsAppPhone.message ?? '', "Profile", t))} {...register('whatsAppPhone')} />
       <label className="flex gap-2 text-sm"><input type="checkbox" {...register('isDefault')} /> {t("defaultAddress")}</label>

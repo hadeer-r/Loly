@@ -18,14 +18,22 @@ export interface Address {
   id: string;
   governorate: string;
   district: string;
+  governorateId?: string | null;
+  districtId?: string | null;
   street: string;
   whatsAppPhone: string;
   isDefault: boolean;
 }
 
-export interface AddressBody extends Omit<Address, 'id'> {
+export interface AddressBody {
   userId: string;
+  districtId: string;
+  street: string;
+  whatsAppPhone: string;
   countryCode: string | null;
+  isDefault: boolean;
+  governorate: string | null;
+  district: string | null;
 }
 export interface OrderSummary {
   id: string;
@@ -35,6 +43,7 @@ export interface OrderSummary {
   deliveryTier: string;
   paymentMethodName: string;
   payableTotal: number;
+  shippingFee?: number | null;
   depositTotal: number;
   remainingBalance: number;
   itemsCount: number;

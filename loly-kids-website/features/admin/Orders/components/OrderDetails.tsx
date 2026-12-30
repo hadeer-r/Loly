@@ -111,6 +111,34 @@ export function OrderDetails({ order }: OrderDetailsProps) {
       </section>
 
       <section className="space-y-6 text-start">
+        {orderDetails && (
+          <div className="space-y-2 rounded-2xl border border-gray-100 bg-gray-50 p-4 text-sm">
+            <h4 className="mb-1 text-[10px] font-bold uppercase tracking-widest text-gray-400">
+              {t('details.summary')}
+            </h4>
+            <p className="flex justify-between">
+              <span className="text-gray-500">{t('details.subtotal')}</span>
+              <span className="font-semibold text-gray-700" dir="ltr">{orderDetails.subtotal} EGP</span>
+            </p>
+            {orderDetails.discountTotal > 0 && (
+              <p className="flex justify-between">
+                <span className="text-gray-500">{t('details.discount')}</span>
+                <span className="font-semibold text-gray-700" dir="ltr">-{orderDetails.discountTotal} EGP</span>
+              </p>
+            )}
+            {orderDetails.shippingFee !== null && orderDetails.shippingFee !== undefined && (
+              <p className="flex justify-between">
+                <span className="text-gray-500">{t('details.shippingFee')}</span>
+                <span className="font-semibold text-gray-700" dir="ltr">{orderDetails.shippingFee} EGP</span>
+              </p>
+            )}
+            <p className="flex justify-between border-t border-gray-200 pt-2 font-bold text-gray-800">
+              <span>{t('columns.total')}</span>
+              <span className="text-loly-sky" dir="ltr">{orderDetails.payableTotal} EGP</span>
+            </p>
+          </div>
+        )}
+
         <div>
           <h4 className="mb-2 text-[10px] font-bold uppercase tracking-widest text-gray-400">
             {t('details.shippingAddress')}
