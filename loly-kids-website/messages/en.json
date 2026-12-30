@@ -221,9 +221,9 @@
     "new": "NEW",
     "product": "product",
     "seller": "seller",
-    "games":"New Games Collection",
-    "noProducts":"No products are available right now.",
-    "productsLoadError":"Products could not be loaded. Please try again."
+    "games": "New Games Collection",
+    "noProducts": "No products are available right now.",
+    "productsLoadError": "Products could not be loaded. Please try again."
   },
   "LolyLogo": {
     "lolyKidsLogo": "Loly Kids Logo"
@@ -395,8 +395,8 @@
     "openMenu": "Open menu",
     "closeMenu": "Close menu",
     "ageRangesAlias": "AgeRanges",
-    "logout":"Logout",
-    "loggingOut":"Logging out..."
+    "logout": "Logout",
+    "loggingOut": "Logging out..."
   },
   "SupportNavbar": {
     "adminMenu": "Admin Menu",
@@ -686,7 +686,9 @@
     "continueShopping": "Continue Shopping",
     "yourCartIsCurrentlyEmpty": "Your cart is currently empty.",
     "startShopping": "Start Shopping",
-    "atCheckout": "At checkout"
+    "atCheckout": "At checkout",
+    "packageBadge": "Package",
+    "totalComponentQty": "Total: {count}"
   },
   "Checkout": {
     "addNewAddress": "+ Use a new address",
@@ -704,7 +706,7 @@
     "placeMyOrder": "Place My Order",
     "requiresAdminConfirmation": "Requires admin confirmation",
     "pleaseConfirmTheDeliveryNotice": "Please confirm the delivery notice",
-    "deliveryNotice":"the support team will connect with you to confirm the order",
+    "deliveryNotice": "the support team will connect with you to confirm the order",
     "thisFieldIsRequired": "This field is required",
     "invalidPhoneNumber": "Invalid phone number",
     "invalidEmailAddress": "Invalid email address",

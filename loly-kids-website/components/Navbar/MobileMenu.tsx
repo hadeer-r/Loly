@@ -23,6 +23,8 @@ interface MobileMenuProps {
 
 const navLinks = [
   { name: 'Home', href: '/' },
+  { name: 'Products', href: '/products' },
+  { name: 'Offers', href: '/offers' },
   { name: 'About Us', href: '/about' },
   { name: 'Contact Us', href: '/contact' },
 ];

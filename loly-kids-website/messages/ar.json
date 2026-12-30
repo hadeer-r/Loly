@@ -221,9 +221,9 @@
     "new": "جديد",
     "product": "منتج",
     "seller": "البائع",
-    "games":"تشكيلة متنوعه من الالعاب",
-    "noProducts":"لا توجد منتجات متاحة حاليًا.",
-    "productsLoadError":"تعذر تحميل المنتجات. حاول مرة أخرى."
+    "games": "تشكيلة متنوعه من الالعاب",
+    "noProducts": "لا توجد منتجات متاحة حاليًا.",
+    "productsLoadError": "تعذر تحميل المنتجات. حاول مرة أخرى."
   },
   "LolyLogo": {
     "lolyKidsLogo": "شعار لولي كيدز"
@@ -395,8 +395,8 @@
     "openMenu": "فتح القائمة",
     "closeMenu": "إغلاق القائمة",
     "ageRangesAlias": "الفئات العمرية",
-    "logout":"تسجيل الخروج",
-    "loggingOut":"جارٍ تسجيل الخروج..."
+    "logout": "تسجيل الخروج",
+    "loggingOut": "جارٍ تسجيل الخروج..."
   },
   "SupportNavbar": {
     "adminMenu": "قائمة الإدارة",
@@ -686,7 +686,9 @@
     "continueShopping": "متابعة التسوق",
     "yourCartIsCurrentlyEmpty": "عربة التسوق فارغة حاليًا.",
     "startShopping": "ابدأ التسوق",
-    "atCheckout": "عند إتمام الشراء"
+    "atCheckout": "عند إتمام الشراء",
+    "packageBadge": "باقة",
+    "totalComponentQty": "الإجمالي: {count}"
   },
   "Checkout": {
     "addNewAddress": "+ استخدام عنوان جديد",
