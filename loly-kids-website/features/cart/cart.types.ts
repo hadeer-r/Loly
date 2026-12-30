@@ -1,4 +1,21 @@
 // cart.types.ts
+export interface CartPackageComponent {
+  productId: string;
+  productName: string;
+  variantId: string;
+  sku?: string | null;
+  size: string | null;
+  color: string | null;
+  imageCardUrl: string | null;
+  quantityPerPackage: number;
+}
+
+export interface CartItemIssue {
+  code?: string;
+  message?: string;
+  detail?: string;
+}
+
 export interface CartItem {
   id: string;
   itemType: string;
@@ -13,7 +30,8 @@ export interface CartItem {
   originalTotal: number;
   payableTotal: number;
   availableStock: number;
-  issues: unknown[]; // send me an example to type it
+  issues: (string | CartItemIssue)[];
+  packageComponents?: CartPackageComponent[] | null;
 }
 
 export interface Cart {
@@ -25,14 +43,20 @@ export interface Cart {
   payableTotal: number;
   depositTotal: number;
   totalWeightInGrams: number;
-  requiresCustomDelivery: boolean; // add this
+  requiresCustomDelivery: boolean;
   hasBlockingIssues: boolean;
 }
 
+export interface PackageItemSelectionRequest {
+  productId: string;
+  variantId: string;
+}
+
 export interface AddCartItemBody {
-  itemType: number;
+  itemType: number | 'Product' | 'Package';
   productId: string | null;
   variantId: string | null;
   packageOfferId: string | null;
   quantity: number;
+  packageItemSelections?: PackageItemSelectionRequest[] | null;
 }

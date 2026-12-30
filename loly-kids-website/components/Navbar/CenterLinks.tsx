@@ -8,6 +8,7 @@ import { translateMessage } from "../../i18n/translate-message";
 const navLinks = [
   { name: 'Home', href: '/' },
   { name: 'Products', href: '/products' },
+  { name: 'Offers', href: '/offers' },
   { name: 'About', href: '/about' },
   { name: 'Contact Us', href: '/contact' },
   { name: 'Packages', href: '/packages' },
