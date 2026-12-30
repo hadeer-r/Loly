@@ -6,9 +6,9 @@ export type SeoPage =
   | 'home' | 'about' | 'contact' | 'products' | 'product' | 'packages' | 'package' | 'buyGet' | 'buyGetDetails' | 'cart' | 'checkout'
   | 'confirmation' | 'login' | 'signup' | 'forgotPassword' | 'resetPassword'
   | 'verifyEmail' | 'resendVerification' | 'signupSuccess' | 'profile'
-  | 'legacyResetPassword' | 'userReview' | 'productDemo' | 'adminAgeRanges'
+  | 'legacyResetPassword' | 'userReview' | 'productDemo' | 'adminAgeRanges' | 'adminRemoteZones'
   | 'adminCategories' | 'adminEmails' | 'adminOffers' | 'adminOrders'
-  | 'adminProducts' | 'adminReviews' | 'supportOrders' | 'supportProducts';
+  | 'adminProducts' | 'adminReviews' | 'adminShipping' | 'adminSupport' | 'supportOrders' | 'supportProducts';
 
 export const siteUrl = new URL(process.env.NEXT_PUBLIC_SITE_URL || 'https://lolykids-shop.com');
 

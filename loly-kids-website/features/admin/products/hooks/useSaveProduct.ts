@@ -43,7 +43,8 @@ async function save({
 
   if (!original) {
     id = (await createProductApi(toBody(values))).id; // check the response shape
-  } else {
+  }
+   else {
     // publication first: it is safe to send again if the next step fails
     if (values.isActive !== original.values.isActive) await actions.setPublicationApi(original.id, values.isActive);
 

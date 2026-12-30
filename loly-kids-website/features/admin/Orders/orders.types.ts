@@ -11,6 +11,7 @@ export interface AdminOrder {
   deliveryTier: string;
   paymentMethodName: string;
   payableTotal: number;
+  shippingFee?: number | null;
   depositTotal: number;
   itemsCount: number;
   createdAt: string;

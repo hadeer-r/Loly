@@ -42,18 +42,26 @@ const adminLinks = [
     mobileName: "Age Ranges Management",
     roles: ["Admin"],
   },
+ 
+  {
+    name: "Shipping",
+    href: "/admin/shipping",
+    mobileName: "Shipping Management",
+    roles: ["Admin"],
+  },
+  {
+    name: "Support Accounts",
+    href: "/admin/support",
+    mobileName: "Support Management",
+    roles: ["Admin"],
+  },
   {
     name: "Offers",
     href: "/admin/offers",
     mobileName: "Offers",
     roles: ["Admin"],
   },
-  {
-    name: "Email Templates",
-    href: "/admin/emails",
-    mobileName: "Email System",
-    roles: ["Admin"],
-  },
+ 
   {
     name: "Reviews",
     href: "/admin/reviews",

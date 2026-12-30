@@ -23,7 +23,14 @@ export default function OrderCard({ order, onOpen }: { order: OrderSummary; onOp
             {' · '}{t('orders.itemCount', { count: order.itemsCount })}
           </p>
         </div>
-        <p className="font-bold text-loly-sky">{order.payableTotal} {t('orders.currency')}</p>
+        <div className="text-end">
+          <p className="font-bold text-loly-sky">{order.payableTotal} {t('orders.currency')}</p>
+          {order.shippingFee !== null && order.shippingFee !== undefined && (
+            <p className="text-[11px] text-gray-400">
+              {t('orders.shippingFee')}: {order.shippingFee} {t('orders.currency')}
+            </p>
+          )}
+        </div>
       </div>
       <div className="flex flex-wrap items-center gap-2 mt-3">
         <StatusBadge status={order.orderStatus} type="order" />

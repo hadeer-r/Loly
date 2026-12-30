@@ -54,7 +54,7 @@ export default function CheckoutView() {
       reValidateMode: 'onChange',
       defaultValues: {
         paymentMethodId: '', addressId: '', deliveryNoticeAcknowledged: false,
-        guest: { fullName: '', phone: '', email: '', governorate: '', district: '', street: '', whatsAppPhone: '' },
+        guest: { fullName: '', phone: '', email: '', governorateId: '', districtId: '', street: '', whatsAppPhone: '' },
       },
     });
   const values = useWatch({ control }) as CheckoutValues;
@@ -70,7 +70,17 @@ export default function CheckoutView() {
     paymentMethodId,
     addressId: isGuest ? null : addressId,
     guest: isGuest
-      ? { ...v.guest, email: v.guest.email || null, whatsAppPhone: v.guest.whatsAppPhone || null, countryCode: 'EG' }
+      ? {
+          fullName: v.guest.fullName,
+          phone: v.guest.phone,
+          email: v.guest.email || null,
+          districtId: v.guest.districtId,
+          street: v.guest.street,
+          whatsAppPhone: v.guest.whatsAppPhone || null,
+          countryCode: null,
+          governorate: null,
+          district: null,
+        }
       : null,
   });
 
@@ -105,7 +115,17 @@ export default function CheckoutView() {
       <h2 className="text-2xl font-bold text-gray-800 font-serif italic flex items-center gap-3">
         <FaTruck className="text-loly-sky" /> {t("shippingInformation")}
       </h2>
-      <GuestFields register={register} errors={errors} />
+      <GuestFields
+        register={register}
+        errors={errors}
+        governorateId={values.guest.governorateId}
+        districtId={values.guest.districtId}
+        onGovernorateChange={(value) => {
+          setValue('guest.governorateId', value, { shouldDirty: true, shouldValidate: true });
+          setValue('guest.districtId', '', { shouldDirty: true, shouldValidate: true });
+        }}
+        onDistrictChange={(value) => setValue('guest.districtId', value, { shouldDirty: true, shouldValidate: true })}
+      />
     </section>
   );
 
@@ -157,13 +177,30 @@ export default function CheckoutView() {
         <p className="mt-4 text-sm text-orange-600">{t("deliveryNotice")}</p>
       )}
       {preview.error && <p className="mt-4 text-sm text-red-500">{toError(preview.error).message}</p>}
-      <OrderSummary
-        total={preview.data?.data.payableTotal ?? cart.payableTotal}
-        isPending={order.isPending}
-        disabled={isGuest
-          ? preview.data?.data.hasBlockingIssues === true
-          : !hasValidSelectedAddress || isAddingAddress || !preview.data || preview.data.data.hasBlockingIssues}
-      />
+      {(() => {
+        const previewData = preview.data?.data;
+        const shippingFee = previewData?.shippingFee ?? null;
+        const basePayable = previewData?.payableTotal ?? cart.payableTotal;
+        // Avoid double-counting if the backend's payableTotal already includes shippingFee.
+        const total =
+          previewData &&
+          shippingFee !== null &&
+          shippingFee > 0 &&
+          Math.abs(previewData.payableTotal - (previewData.subtotal - previewData.discountTotal)) < 0.01
+            ? previewData.payableTotal + shippingFee
+            : basePayable;
+
+        return (
+          <OrderSummary
+            total={total}
+            shippingFee={shippingFee}
+            isPending={order.isPending}
+            disabled={isGuest
+              ? previewData?.hasBlockingIssues === true
+              : !hasValidSelectedAddress || isAddingAddress || !previewData || previewData.hasBlockingIssues}
+          />
+        );
+      })()}
     </section>
   );
 

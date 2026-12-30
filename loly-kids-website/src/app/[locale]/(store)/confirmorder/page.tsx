@@ -34,7 +34,14 @@ export default function ConfirmOrderPage() {
       <div className="bg-gray-50 rounded-3xl p-6 text-start text-sm space-y-2">
         <p>{t('status')}: {order.orderStatus}</p>
         <p>{t('payment')}: {order.paymentMethodName}</p>
-        <p>{t('total', { total: order.payableTotal, currency: t('egp'), shippingNote: t('shippingNotIncluded') })}</p>
+        {order.shippingFee !== null && order.shippingFee !== undefined ? (
+          <>
+            <p>{t('shippingFee')}: {order.shippingFee} {t('egp')}</p>
+            <p>{t('totalWithShipping', { total: order.payableTotal, currency: t('egp') })}</p>
+          </>
+        ) : (
+          <p>{t('total', { total: order.payableTotal, currency: t('egp'), shippingNote: t('shippingNotIncluded') })}</p>
+        )}
         <p>{t('address')}: {address.governorate}, {address.district}, {address.street}</p>
       </div>
       <Link href="/products" className="inline-block bg-loly-pink text-white px-8 py-3 rounded-full font-bold">

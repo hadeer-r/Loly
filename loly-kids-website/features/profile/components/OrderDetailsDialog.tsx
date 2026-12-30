@@ -47,6 +47,9 @@ export default function OrderDetailsDialog({ id, onClose }: { id: string; onClos
             <div className="space-y-1 border-t pt-3">
               <Row label={t('orders.subtotal')} value={order.subtotal} currency={t('orders.currency')} />
               {order.discountTotal > 0 && <Row label={t('orders.discount')} value={-order.discountTotal} currency={t('orders.currency')} />}
+              {order.shippingFee !== null && order.shippingFee !== undefined && (
+                <Row label={t('orders.shippingFee')} value={order.shippingFee} currency={t('orders.currency')} />
+              )}
               <Row label={t('orders.total')} value={order.payableTotal} currency={t('orders.currency')} />
               {order.depositTotal > 0 && <Row label={t('orders.deposit')} value={order.depositTotal} currency={t('orders.currency')} />}
               {order.paymentStatus !== 'Paid' && <Row label={t('orders.remaining')} value={order.remainingBalance} currency={t('orders.currency')} />}

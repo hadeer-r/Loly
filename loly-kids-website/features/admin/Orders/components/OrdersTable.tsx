@@ -65,7 +65,12 @@ export function OrdersTable({ orders, expandedOrder, onToggle }: OrdersTableProp
                     {order.itemsCount}
                   </td>
                   <td className="px-6 py-5 font-bold text-loly-sky" dir="ltr">
-                    {order.payableTotal} EGP
+                    <p>{order.payableTotal} EGP</p>
+                    {order.shippingFee !== null && order.shippingFee !== undefined && (
+                      <p className="text-[10px] font-medium text-gray-400">
+                        {t('details.shippingFee')}: {order.shippingFee} EGP
+                      </p>
+                    )}
                   </td>
                   <td className="px-6 py-5">
                     <span
