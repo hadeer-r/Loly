@@ -5,6 +5,7 @@ import { useLocale, useTranslations } from 'next-intl';
 import { FaBoxOpen, FaCalendarAlt, FaShoppingCart } from 'react-icons/fa';
 import { Link } from '../../../i18n/navigation';
 import { mediaUrl } from '../../productDetails/utils/media-url';
+import { CART_ITEM_TYPE } from '../../cart/cart.types';
 import { useAddToCart } from '../../cart/hooks/useAddToCart';
 import type { PublicOffer } from '../offers.types';
 
@@ -143,7 +144,7 @@ export default function PackageOfferCard({ offer }: { offer: PublicOffer }) {
               disabled={!allInStock || addToCart.isPending}
               onClick={() =>
                 addToCart.mutate({
-                  itemType: 'Package',
+                  itemType: CART_ITEM_TYPE.Package,
                   productId: null,
                   variantId: null,
                   packageOfferId: offer.id,

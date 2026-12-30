@@ -10,9 +10,10 @@ import {
   resolveVariantSelection,
 } from '../../productDetails/components/ProductPurchase';
 import type { ProductVariant } from '../../productDetails/product.types';
-import type {
-  AddCartItemBody,
-  PackageItemSelectionRequest,
+import {
+  CART_ITEM_TYPE,
+  type AddCartItemBody,
+  type PackageItemSelectionRequest,
 } from '../../cart/cart.types';
 import type {
   PackageItemVariant,
@@ -30,6 +31,7 @@ function toProductVariants(variants: PackageItemVariant[]): ProductVariant[] {
     isInStock: v.isInStock,
     priceDelta: 0,
     effectivePrice: v.effectivePrice,
+    discountedEffectivePrice: null,
   }));
 }
 
@@ -122,7 +124,7 @@ export function buildPackageCartPayload(
   });
 
   return {
-    itemType: 'Package',
+    itemType: CART_ITEM_TYPE.Package,
     productId: null,
     variantId: null,
     packageOfferId: offer.id,
